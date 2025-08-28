@@ -1,0 +1,50 @@
+using Api.Infra;
+using FluentValidation;
+using Microsoft.EntityFrameworkCore;
+using Serilog;
+
+namespace Api;
+
+public static class ConfigureServices
+{
+    public static void AddServices(this WebApplicationBuilder builder)
+    {
+        builder.AddConfig();
+        
+        builder.AddSerilog();
+        builder.AddDatabase();
+
+        builder.Services.AddMediatR(cfg => 
+            cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
+        builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+        builder.Services.AddEndpointsApiExplorer();
+
+        builder.AddSwagger();
+    }
+
+    private static void AddConfig(this WebApplicationBuilder builder)
+    {
+        builder.Configuration
+            .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile("AppSettings/appsettings.json", optional: false, reloadOnChange: true)
+            .AddJsonFile($"AppSettings/appsettings.{builder.Environment.EnvironmentName}.json", optional: true)
+            .AddEnvironmentVariables();
+    }
+
+    private static void AddSerilog(this WebApplicationBuilder builder)
+    {
+        builder.Host.UseSerilog((context, configuration) =>
+            configuration.ReadFrom.Configuration(context.Configuration));
+    }
+
+    private static void AddDatabase(this WebApplicationBuilder builder)
+    {
+        builder.Services.AddDbContext<AppDbContext>(opt =>
+            opt.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+    }
+    
+    private static void AddSwagger(this WebApplicationBuilder builder)
+    {
+        builder.Services.AddOpenApi();
+    }
+}
