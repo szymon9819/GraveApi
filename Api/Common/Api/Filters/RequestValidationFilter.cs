@@ -2,30 +2,41 @@ using FluentValidation;
 
 namespace Api.Common.Api.Filters;
 
-public class RequestValidationFilter<TRequest>(ILogger<RequestValidationFilter<TRequest>> logger, IValidator<TRequest>? validator = null) : IEndpointFilter
+public class RequestValidationFilter<TRequest> : IEndpointFilter
 {
+    private readonly ILogger<RequestValidationFilter<TRequest>> _logger;
+    private readonly IValidator<TRequest>? _validator;
+
+    public RequestValidationFilter(
+        ILogger<RequestValidationFilter<TRequest>> logger,
+        IValidator<TRequest>? validator = null)
+    {
+        _logger = logger;
+        _validator = validator;
+    }
+
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
         var requestName = typeof(TRequest).FullName;
 
-        if (validator is null)
+        if (_validator is null)
         {
-            logger.LogInformation("{Request}: No validator configured.", requestName);
+            _logger.LogInformation("{Request}: No validator configured.", requestName);
             return await next(context);
         }
 
-        logger.LogInformation("{Request}: Validating...", requestName);
-        
+        _logger.LogInformation("{Request}: Validating...", requestName);
+
         var request = context.Arguments.OfType<TRequest>().First();
-        var validationResult = await validator.ValidateAsync(request, context.HttpContext.RequestAborted);
-        
+        var validationResult = await _validator.ValidateAsync(request, context.HttpContext.RequestAborted);
+
         if (!validationResult.IsValid)
         {
-            logger.LogWarning("{Request}: Validation failed.", requestName);
+            _logger.LogWarning("{Request}: Validation failed.", requestName);
             return TypedResults.ValidationProblem(validationResult.ToDictionary());
         }
 
-        logger.LogInformation("{Request}: Validation succeeded.", requestName);
+        _logger.LogInformation("{Request}: Validation succeeded.", requestName);
         return await next(context);
     }
 }

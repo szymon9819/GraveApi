@@ -12,5 +12,5 @@ public class Cemetery
     public string? Street { get; set; }
     public GeoLocation? Location { get; set; }
 
-    public ICollection<Grave> Graves { get; set; } = new List<Grave>();
+    public ICollection<Grave> Graves { get; set; } = [];
 }

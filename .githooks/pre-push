@@ -10,5 +10,6 @@ dotnet build -warnaserror
 echo "👉 dotnet tool restore"
 dotnet tool restore
 
-echo "👉 dotnet format --verify-no-changes"
-dotnet tool run dotnet-format -- --verify-no-changes
+echo "👉 dotnet format GraveApi.sln --verify-no-changes"
+
+dotnet tool run dotnet-format GraveApi.sln --check

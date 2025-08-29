@@ -13,8 +13,8 @@ public class Grave
 
     public string? BestPhotoUrl { get; set; }
 
-    public GeoLocation? Location { get; set; }  
-    
+    public GeoLocation? Location { get; set; }
+
     public Cemetery Cemetery { get; set; } = default!;
-    public ICollection<Correction> Corrections { get; set; } = new List<Correction>();
+    public ICollection<Correction> Corrections { get; set; } = [];
 }
