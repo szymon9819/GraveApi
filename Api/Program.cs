@@ -1,5 +1,4 @@
 using Api;
-using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 

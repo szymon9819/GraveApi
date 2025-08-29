@@ -1,4 +1,5 @@
 using Api.Domain.Entities;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Infra.EntityTypeConfigurations;
@@ -24,11 +25,11 @@ public static class CemeteryConfig
             });
 
             e.HasIndex(x => new { x.Name, x.City });
-        
+
             e.HasMany<Grave>()
-                .WithOne(g => g.Cemetery)     
+                .WithOne(g => g.Cemetery)
                 .HasForeignKey(g => g.CemeteryId)
                 .OnDelete(DeleteBehavior.Cascade);
-        });       
+        });
     }
 }

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+echo "👉 dotnet restore"
+dotnet restore
+
+echo "👉 dotnet build -warnaserror"
+dotnet build -warnaserror
+
+echo "👉 dotnet tool restore"
+dotnet tool restore
+
+echo "👉 dotnet format GraveApi.sln --verify-no-changes"
+
+dotnet tool run dotnet-format GraveApi.sln --check

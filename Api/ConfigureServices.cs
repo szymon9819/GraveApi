@@ -10,11 +10,11 @@ public static class ConfigureServices
     public static void AddServices(this WebApplicationBuilder builder)
     {
         builder.AddConfig();
-        
+
         builder.AddSerilog();
         builder.AddDatabase();
 
-        builder.Services.AddMediatR(cfg => 
+        builder.Services.AddMediatR(cfg =>
             cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
         builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
         builder.Services.AddEndpointsApiExplorer();
@@ -42,7 +42,7 @@ public static class ConfigureServices
         builder.Services.AddDbContext<AppDbContext>(opt =>
             opt.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
     }
-    
+
     private static void AddSwagger(this WebApplicationBuilder builder)
     {
         builder.Services.AddOpenApi();

@@ -16,7 +16,7 @@ public static class CorrectionConfig
             e.Property(x => x.Status)
                 .HasConversion<int>()
                 .HasColumnType("smallint");
-        
+
             e.Property(x => x.CreatedAt)
                 .IsRequired()
                 .HasColumnName("created_at")
