@@ -1,3 +1,4 @@
+using Api.Common.Api.Extension;
 using Api.Infra;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -5,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Api.Features.Cemeteries.GetCemeteries;
 
 public class
-    GetCemeteriesCommandHandler : IRequestHandler<GetCemeteriesCommand, List<CemeteryDetailsWithGraveAmountDto>>
+    GetCemeteriesCommandHandler : IRequestHandler<GetCemeteriesCommand, PagedList<CemeteryDetailsWithGraveAmountDto>>
 {
     private readonly AppDbContext _dbContext;
 
@@ -16,7 +17,8 @@ public class
 
     // todo Add dedicated column for grave amount and update it on create/delete actions
 
-    public async Task<List<CemeteryDetailsWithGraveAmountDto>> Handle(GetCemeteriesCommand request,
+    public async Task<PagedList<CemeteryDetailsWithGraveAmountDto>> Handle(
+        GetCemeteriesCommand request,
         CancellationToken cancellationToken)
     {
         return await _dbContext.Cemeteries
@@ -31,6 +33,6 @@ public class
                 )
             )
             .AsNoTracking()
-            .ToListAsync(cancellationToken);
+            .ToPagedListAsync(request, cancellationToken);
     }
 }
