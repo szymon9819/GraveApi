@@ -30,6 +30,7 @@
 
     <ItemGroup>
       <Folder Include="Features\Cemeteries\Common\" />
+      <Folder Include="Features\Cemeteries\GetCemeteries\" />
     </ItemGroup>
 
 </Project>

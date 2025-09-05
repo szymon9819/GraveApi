@@ -19,7 +19,8 @@ public static class EndpointRegistration
             .WithTags("Cemetery");
 
         endpoints.MapPublicGroup()
-            .MapEndpoint<CreateCemetery>();
+            .MapEndpoint<CreateCemetery>()
+            .MapEndpoint<GetCemetery>();
     }
 
     private static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)
