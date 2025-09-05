@@ -29,8 +29,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Features\Cemeteries\Common\" />
-      <Folder Include="Features\Cemeteries\GetCemeteries\" />
+      <Folder Include="Features\Cemeteries\UpdateCemetery\" />
     </ItemGroup>
 
 </Project>

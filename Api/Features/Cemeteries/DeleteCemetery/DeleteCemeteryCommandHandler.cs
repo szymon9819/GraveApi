@@ -1,0 +1,23 @@
+using Api.Infra;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+
+namespace Api.Features.Cemeteries.DeleteCemetery;
+
+public class DeleteCemeteryCommandHandler : IRequestHandler<DeleteCemeteryCommand, bool>
+{
+    AppDbContext _dbContext;
+
+    public DeleteCemeteryCommandHandler(
+        AppDbContext dbContext
+    )
+    {
+        _dbContext = dbContext;
+    }
+
+    public async Task<bool> Handle(DeleteCemeteryCommand request, CancellationToken cancellationToken)
+    {
+        return await _dbContext.Cemeteries.Where(c => c.Id.Equals(request.CemeteryId))
+            .ExecuteDeleteAsync(cancellationToken) > 0;
+    }
+}
