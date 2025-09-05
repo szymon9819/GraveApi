@@ -1,6 +1,7 @@
 using Api.Common.Api;
 using Api.Features.Cemeteries.CreateCemetery;
 using Api.Features.Cemeteries.DeleteCemetery;
+using Api.Features.Cemeteries.GetCemeteries;
 using Api.Features.Cemeteries.GetCemetery;
 using Api.Features.Corrections.CreateCorrection;
 
@@ -23,6 +24,7 @@ public static class EndpointRegistration
             .WithTags("Cemetery");
 
         endpoints.MapPublicGroup()
+            .MapEndpoint<GetCemeteries>()
             .MapEndpoint<CreateCemetery>()
             .MapEndpoint<DeleteCemetery>()
             .MapEndpoint<GetCemetery>();
