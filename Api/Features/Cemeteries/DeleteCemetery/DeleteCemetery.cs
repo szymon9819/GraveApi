@@ -12,7 +12,6 @@ public class DeleteCemetery : IEndpoint
             .WithSummary("Deletes a cemetery by its ID");
     }
 
-
     private static async Task<Results<NoContent, NotFound>> Handle(
         Guid cemeteryId,
         ISender sender,
