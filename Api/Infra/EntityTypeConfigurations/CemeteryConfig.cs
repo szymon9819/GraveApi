@@ -1,5 +1,4 @@
 using Api.Domain.Entities;
-
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Infra.EntityTypeConfigurations;
@@ -12,21 +11,51 @@ public static class CemeteryConfig
         {
             e.HasKey(x => x.Id);
 
-            e.Property(x => x.Name).HasMaxLength(255).IsRequired();
-            e.Property(x => x.City).HasMaxLength(255).IsRequired();
-            e.Property(x => x.Country).HasMaxLength(255).IsRequired();
-            e.Property(x => x.PostalCode).HasMaxLength(15).IsRequired();
-            e.Property(x => x.Street).HasMaxLength(255).IsRequired();
+            e.Property(x => x.Name)
+                .HasMaxLength(255)
+                .IsRequired();
 
-            e.OwnsOne(x => x.Location, loc =>
+            e.OwnsOne(x => x.Address, addr =>
             {
-                loc.Property(p => p.Latitude).HasColumnName("lat").HasColumnType("double precision");
-                loc.Property(p => p.Longitude).HasColumnName("lng").HasColumnType("double precision");
+                addr.Property(p => p.Country)
+                    .HasColumnName("Country")
+                    .HasMaxLength(255)
+                    .IsRequired();
+
+                addr.Property(p => p.City)
+                    .HasColumnName("City")
+                    .HasMaxLength(255)
+                    .IsRequired();
+
+                addr.Property(p => p.PostalCode)
+                    .HasColumnName("PostalCode")
+                    .HasMaxLength(15)
+                    .IsRequired();
+
+                addr.Property(p => p.Street)
+                    .HasColumnName("Street")
+                    .HasMaxLength(255)
+                    .IsRequired(false);
+
+                addr.HasIndex(p => p.City);
             });
+            e.Navigation(x => x.Address).IsRequired();
 
-            e.HasIndex(x => new { x.Name, x.City });
+            e.OwnsOne(x => x.GeoLocation, geo =>
+            {
+                geo.Property(p => p.Latitude)
+                    .HasColumnName("Latitude")
+                    .HasPrecision(9, 6);
 
-            e.HasMany<Grave>()
+                geo.Property(p => p.Longitude)
+                    .HasColumnName("Longitude")
+                    .HasPrecision(9, 6);
+            });
+            e.Navigation(x => x.GeoLocation).IsRequired(false);
+
+            e.HasIndex(x => x.Name);
+
+            e.HasMany(x => x.Graves)
                 .WithOne(g => g.Cemetery)
                 .HasForeignKey(g => g.CemeteryId)
                 .OnDelete(DeleteBehavior.Cascade);

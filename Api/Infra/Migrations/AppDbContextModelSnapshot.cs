@@ -28,34 +28,14 @@ namespace Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("City")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<string>("Country")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
                     b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<string>("PostalCode")
-                        .IsRequired()
-                        .HasMaxLength(15)
-                        .HasColumnType("character varying(15)");
-
-                    b.Property<string>("Street")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Name", "City");
+                    b.HasIndex("Name");
 
                     b.ToTable("Cemeteries");
                 });
@@ -117,9 +97,6 @@ namespace Api.Migrations
                     b.Property<Guid>("CemeteryId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("CemeteryId1")
-                        .HasColumnType("uuid");
-
                     b.Property<string>("PlotNumber")
                         .IsRequired()
                         .HasMaxLength(64)
@@ -137,8 +114,6 @@ namespace Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CemeteryId1");
-
                     b.HasIndex("CemeteryId", "Section", "Row", "PlotNumber");
 
                     b.ToTable("Graves");
@@ -146,18 +121,58 @@ namespace Api.Migrations
 
             modelBuilder.Entity("Api.Domain.Entities.Cemetery", b =>
                 {
-                    b.OwnsOne("Api.Domain.ValueObjects.GeoLocation", "Location", b1 =>
+                    b.OwnsOne("Api.Domain.Entities.Address", "Address", b1 =>
+                        {
+                            b1.Property<Guid>("CemeteryId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<string>("City")
+                                .IsRequired()
+                                .HasMaxLength(255)
+                                .HasColumnType("character varying(255)")
+                                .HasColumnName("City");
+
+                            b1.Property<string>("Country")
+                                .IsRequired()
+                                .HasMaxLength(255)
+                                .HasColumnType("character varying(255)")
+                                .HasColumnName("Country");
+
+                            b1.Property<string>("PostalCode")
+                                .IsRequired()
+                                .HasMaxLength(15)
+                                .HasColumnType("character varying(15)")
+                                .HasColumnName("PostalCode");
+
+                            b1.Property<string>("Street")
+                                .HasMaxLength(255)
+                                .HasColumnType("character varying(255)")
+                                .HasColumnName("Street");
+
+                            b1.HasKey("CemeteryId");
+
+                            b1.HasIndex("City");
+
+                            b1.ToTable("Cemeteries");
+
+                            b1.WithOwner()
+                                .HasForeignKey("CemeteryId");
+                        });
+
+                    b.OwnsOne("Api.Domain.ValueObjects.GeoLocation", "GeoLocation", b1 =>
                         {
                             b1.Property<Guid>("CemeteryId")
                                 .HasColumnType("uuid");
 
                             b1.Property<double>("Latitude")
+                                .HasPrecision(9, 6)
                                 .HasColumnType("double precision")
-                                .HasColumnName("lat");
+                                .HasColumnName("Latitude");
 
                             b1.Property<double>("Longitude")
+                                .HasPrecision(9, 6)
                                 .HasColumnType("double precision")
-                                .HasColumnName("lng");
+                                .HasColumnName("Longitude");
 
                             b1.HasKey("CemeteryId");
 
@@ -167,7 +182,10 @@ namespace Api.Migrations
                                 .HasForeignKey("CemeteryId");
                         });
 
-                    b.Navigation("Location");
+                    b.Navigation("Address")
+                        .IsRequired();
+
+                    b.Navigation("GeoLocation");
                 });
 
             modelBuilder.Entity("Api.Domain.Entities.Correction", b =>
@@ -188,14 +206,10 @@ namespace Api.Migrations
             modelBuilder.Entity("Api.Domain.Entities.Grave", b =>
                 {
                     b.HasOne("Api.Domain.Entities.Cemetery", "Cemetery")
-                        .WithMany()
+                        .WithMany("Graves")
                         .HasForeignKey("CemeteryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("Api.Domain.Entities.Cemetery", null)
-                        .WithMany("Graves")
-                        .HasForeignKey("CemeteryId1");
 
                     b.OwnsOne("Api.Domain.ValueObjects.GeoLocation", "Location", b1 =>
                         {
