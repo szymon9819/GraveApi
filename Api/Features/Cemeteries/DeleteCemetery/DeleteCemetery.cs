@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Cemeteries.DeleteCemetery;
 
-public class DeleteCemetery: IEndpoint
+public class DeleteCemetery : IEndpoint
 {
     public static void Map(IEndpointRouteBuilder app)
     {

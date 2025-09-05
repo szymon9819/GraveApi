@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Cemeteries.GetCemeteries;
 
-public class GetCemeteries: IEndpoint
+public class GetCemeteries : IEndpoint
 {
     public static void Map(IEndpointRouteBuilder app)
     {

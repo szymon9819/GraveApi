@@ -12,14 +12,14 @@ public static class PaginationDatabaseExtension
     ) where TRequest : IPagedRequest
     {
 
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual( request.Page, 0);
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(request.Page, 0);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(request.PageSize, 0);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(request.PageSize, IPagedRequest.MaxPageSize);
 
         var totalItems = await query.CountAsync(cancellationToken);
 
         var items = await query
-            .Skip(( request.Page - 1) * request.PageSize)
+            .Skip((request.Page - 1) * request.PageSize)
             .Take(request.PageSize)
             .ToListAsync(cancellationToken);
 
