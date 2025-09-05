@@ -1,3 +1,4 @@
+using Api.Features.Cemeteries.Common;
 using Api.Infra;
 using MediatR;
 using Microsoft.EntityFrameworkCore;

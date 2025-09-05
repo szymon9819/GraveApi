@@ -1,5 +1,7 @@
 using Api.Common.Api;
 using Api.Features.Cemeteries.CreateCemetery;
+using Api.Features.Cemeteries.GetCemetery;
+using Api.Features.Corrections.CreateCorrection;
 
 namespace Api;
 
@@ -11,6 +13,7 @@ public static class EndpointRegistration
             .WithOpenApi();
 
         endpoints.MapCemeteryEndpoints();
+        endpoints.MapCorrectionsEndpoints();
     }
 
     private static void MapCemeteryEndpoints(this IEndpointRouteBuilder app)
@@ -21,6 +24,24 @@ public static class EndpointRegistration
         endpoints.MapPublicGroup()
             .MapEndpoint<CreateCemetery>()
             .MapEndpoint<GetCemetery>();
+    }
+
+    // private static void MapGraveEndpoints(this IEndpointRouteBuilder app)
+    // {
+    //     var endpoints = app.MapGroup("/correction")
+    //         .WithTags("Correction");
+    //
+    //     endpoints.MapPublicGroup()
+    //         .MapEndpoint<CreateCorrection>();
+    // }
+
+    private static void MapCorrectionsEndpoints(this IEndpointRouteBuilder app)
+    {
+        var endpoints = app.MapGroup("/correction")
+            .WithTags("Correction");
+
+        endpoints.MapPublicGroup()
+            .MapEndpoint<CreateCorrection>();
     }
 
     private static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)

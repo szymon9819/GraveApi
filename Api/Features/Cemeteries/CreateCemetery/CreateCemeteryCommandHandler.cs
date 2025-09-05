@@ -1,11 +1,12 @@
 using Api.Domain.Entities;
 using Api.Domain.ValueObjects;
+using Api.Features.Cemeteries.Common;
 using Api.Infra;
 using MediatR;
 
 namespace Api.Features.Cemeteries.CreateCemetery;
 
-public sealed class CreateCemeteryCommandHandler : IRequestHandler<CreateCemeteryCommand, CemeteryCreatedDto>
+public sealed class CreateCemeteryCommandHandler : IRequestHandler<CreateCemeteryCommand, CemeteryDetailsDto>
 {
     private readonly AppDbContext _dbContext;
 
@@ -15,7 +16,7 @@ public sealed class CreateCemeteryCommandHandler : IRequestHandler<CreateCemeter
         _dbContext = dbContext;
     }
 
-    public async Task<CemeteryCreatedDto> Handle(CreateCemeteryCommand request, CancellationToken cancellationToken)
+    public async Task<CemeteryDetailsDto> Handle(CreateCemeteryCommand request, CancellationToken cancellationToken)
     {
         var address = new Address()
         {
@@ -39,7 +40,7 @@ public sealed class CreateCemeteryCommandHandler : IRequestHandler<CreateCemeter
         await _dbContext.Cemeteries.AddAsync(cemetery);
         await _dbContext.SaveChangesAsync();
 
-        return new CemeteryCreatedDto(
+        return new CemeteryDetailsDto(
             Id: cemetery.Id,
             Name: cemetery.Name,
             Address: cemetery.Address,
