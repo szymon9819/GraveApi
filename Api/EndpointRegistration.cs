@@ -3,7 +3,6 @@ using Api.Features.Cemeteries.CreateCemetery;
 using Api.Features.Cemeteries.DeleteCemetery;
 using Api.Features.Cemeteries.GetCemeteries;
 using Api.Features.Cemeteries.GetCemetery;
-using Api.Features.Corrections.CreateCorrection;
 
 namespace Api;
 
