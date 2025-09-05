@@ -31,6 +31,8 @@ public static class ConfigureApp
 
         app.UseHttpsRedirection();
 
+        app.MapEndpoints();
+
         await app.EnsureDatabaseCreated();
     }
 
