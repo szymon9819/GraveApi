@@ -7,10 +7,9 @@ namespace Api.Features.Cemeteries.GetCemetery
 {
     public class GetCemeteryCommandHandler : IRequestHandler<GetCemeteryCommand, CemeteryDetailsDto?>
     {
-        private readonly AppDbContext _dbContext;
+        private readonly IAppDbContext _dbContext;
 
-        public GetCemeteryCommandHandler(
-            AppDbContext dbContext)
+        public GetCemeteryCommandHandler(IAppDbContext dbContext)
         {
             _dbContext = dbContext;
         }

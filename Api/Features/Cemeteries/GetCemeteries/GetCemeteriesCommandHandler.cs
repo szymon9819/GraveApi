@@ -8,9 +8,9 @@ namespace Api.Features.Cemeteries.GetCemeteries;
 public class
     GetCemeteriesCommandHandler : IRequestHandler<GetCemeteriesCommand, PagedList<CemeteryDetailsWithGraveAmountDto>>
 {
-    private readonly AppDbContext _dbContext;
+    private readonly IAppDbContext _dbContext;
 
-    public GetCemeteriesCommandHandler(AppDbContext dbContext)
+    public GetCemeteriesCommandHandler(IAppDbContext dbContext)
     {
         _dbContext = dbContext;
     }
