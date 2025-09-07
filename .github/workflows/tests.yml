@@ -26,4 +26,4 @@ jobs:
         run: dotnet build --no-restore -warnaserror
 
       - name: Test
-        run: dotnet test ./Products.Api.sln --no-build
+        run: dotnet test ./GraveApi.sln --no-build
