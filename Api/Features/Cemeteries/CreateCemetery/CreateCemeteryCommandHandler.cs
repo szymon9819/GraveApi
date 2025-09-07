@@ -10,8 +10,7 @@ public sealed class CreateCemeteryCommandHandler : IRequestHandler<CreateCemeter
 {
     private readonly IAppDbContext _dbContext;
 
-    public CreateCemeteryCommandHandler(
-        IAppDbContext dbContext)
+    public CreateCemeteryCommandHandler(IAppDbContext dbContext)
     {
         _dbContext = dbContext;
     }
