@@ -10,7 +10,7 @@ public static class EndpointRegistration
 {
     public static void MapEndpoints(this WebApplication app)
     {
-        var endpoints = app.MapGroup("")
+        var endpoints = app.MapGroup("/api")
             .WithOpenApi();
 
         endpoints.MapCemeteryEndpoints();
@@ -18,7 +18,7 @@ public static class EndpointRegistration
 
     private static void MapCemeteryEndpoints(this IEndpointRouteBuilder app)
     {
-        var endpoints = app.MapGroup("/cemetery")
+        var endpoints = app.MapGroup("/cemeteries")
             .WithTags("Cemetery");
 
         endpoints.MapPublicGroup()
