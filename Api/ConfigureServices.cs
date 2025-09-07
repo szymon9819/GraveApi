@@ -42,7 +42,6 @@ public static class ConfigureServices
         builder.Services.AddDbContext<AppDbContext>(opt =>
             opt.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
-
         builder.Services.AddScoped<IAppDbContext, AppDbContext>();
     }
 
