@@ -6,11 +6,11 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: gravefix
-    ports: ["5432:5432"]
+    ports: [ "5432:5432" ]
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL","pg_isready -U postgres"]
+      test: [ "CMD-SHELL","pg_isready -U postgres" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -21,11 +21,11 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       SEQ_FIRSTRUN_NOAUTHENTICATION: "true"
-    ports: ["5341:80"]
+    ports: [ "5341:80" ]
     volumes:
       - seq-data:/data
     restart: unless-stopped
-  
+
 volumes:
-  seq-data:
   db-data:
+  seq-data:
