@@ -8,10 +8,10 @@ namespace Api.Features.Cemeteries.CreateCemetery;
 
 public sealed class CreateCemeteryCommandHandler : IRequestHandler<CreateCemeteryCommand, CemeteryDetailsDto>
 {
-    private readonly AppDbContext _dbContext;
+    private readonly IAppDbContext _dbContext;
 
     public CreateCemeteryCommandHandler(
-        AppDbContext dbContext)
+        IAppDbContext dbContext)
     {
         _dbContext = dbContext;
     }

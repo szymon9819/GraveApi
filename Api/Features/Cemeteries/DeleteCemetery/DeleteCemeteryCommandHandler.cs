@@ -6,10 +6,10 @@ namespace Api.Features.Cemeteries.DeleteCemetery;
 
 public class DeleteCemeteryCommandHandler : IRequestHandler<DeleteCemeteryCommand, bool>
 {
-    AppDbContext _dbContext;
+    IAppDbContext _dbContext;
 
     public DeleteCemeteryCommandHandler(
-        AppDbContext dbContext
+        IAppDbContext dbContext
     )
     {
         _dbContext = dbContext;
