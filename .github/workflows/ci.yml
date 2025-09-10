@@ -1,4 +1,4 @@
-name: Code Style
+name: CI checks
 
 on:
   pull_request:
@@ -26,3 +26,24 @@ jobs:
 
       - name: Verify code style (.editorconfig)
         run: dotnet format --no-restore --verify-no-changes
+
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Restore local tools
+        run: dotnet tool restore
+
+      - name: Build (fail on warnings)
+        run: dotnet build --no-restore -warnaserror
+
+      - name: Test
+        run: dotnet test ./GraveApi.sln --no-build
