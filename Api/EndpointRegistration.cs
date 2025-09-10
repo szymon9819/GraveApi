@@ -1,4 +1,5 @@
 using Api.Common.Api;
+using Api.Domain.Entities;
 using Api.Features.Cemeteries.CreateCemetery;
 using Api.Features.Cemeteries.DeleteCemetery;
 using Api.Features.Cemeteries.GetCemeteries;
@@ -13,7 +14,15 @@ public static class EndpointRegistration
         var endpoints = app.MapGroup("/api")
             .WithOpenApi();
 
+        endpoints.MapAuthEndpoints();
         endpoints.MapCemeteryEndpoints();
+    }
+
+    private static void MapAuthEndpoints(this IEndpointRouteBuilder app)
+    {
+        app.MapGroup("/auth")
+            .WithTags("Auth")
+            .MapIdentityApi<AppUser>();
     }
 
     private static void MapCemeteryEndpoints(this IEndpointRouteBuilder app)
@@ -22,16 +31,24 @@ public static class EndpointRegistration
             .WithTags("Cemetery");
 
         endpoints.MapPublicGroup()
-            .MapEndpoint<GetCemeteries>()
+            .MapEndpoint<GetCemeteries>();
+
+        endpoints.MapAuthGroup()
             .MapEndpoint<CreateCemetery>()
             .MapEndpoint<DeleteCemetery>()
             .MapEndpoint<GetCemetery>();
     }
 
+    private static RouteGroupBuilder MapAuthGroup(this IEndpointRouteBuilder app, string? prefix = null)
+    {
+        return app.MapGroup(prefix ?? string.Empty)
+            .RequireAuthorization();
+    }
+
     private static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
-            .AllowAnonymous();
+            .RequireAuthorization();
     }
 
     private static IEndpointRouteBuilder MapEndpoint<TEndpoint>(this IEndpointRouteBuilder app)

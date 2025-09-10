@@ -1,3 +1,4 @@
+using Api.Domain.Entities;
 using Api.Infra;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
@@ -12,7 +13,11 @@ public static class ConfigureServices
         builder.AddConfig();
 
         builder.AddSerilog();
+
+        builder.Services.AddAuthorization();
         builder.AddDatabase();
+
+        builder.AddIdentity();
 
         builder.Services.AddMediatR(cfg =>
             cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
@@ -43,6 +48,13 @@ public static class ConfigureServices
             opt.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
         builder.Services.AddScoped<IAppDbContext, AppDbContext>();
+    }
+
+    private static void AddIdentity(this WebApplicationBuilder builder)
+    {
+        builder.Services
+            .AddIdentityApiEndpoints<AppUser>()
+            .AddEntityFrameworkStores<AppDbContext>();
     }
 
     private static void AddSwagger(this WebApplicationBuilder builder)

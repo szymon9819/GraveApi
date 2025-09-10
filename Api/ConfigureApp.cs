@@ -29,6 +29,7 @@ public static class ConfigureApp
         app.MapOpenApi();
         app.MapScalarApiReference();
 
+        app.UseAuthorization();
         app.UseHttpsRedirection();
 
         app.MapEndpoints();
