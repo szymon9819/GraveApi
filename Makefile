@@ -18,4 +18,4 @@ format-fix:
 verify: restore build format-check
 
 run-tests:
-	dotnet test --no-build --verbosity normal
+	ASPNETCORE_ENVIRONMENT=Test dotnet test --no-build --verbosity normal
