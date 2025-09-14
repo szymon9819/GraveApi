@@ -27,4 +27,11 @@
         <PackageReference Include="Serilog.Sinks.Seq" Version="9.0.0" />
     </ItemGroup>
 
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Infra\Email\Templates\ConfirmEmail.en.razor" />
+      <_ContentIncludedByDefault Remove="Infra\Email\Templates\PasswordResetCode.en.razor" />
+      <_ContentIncludedByDefault Remove="Infra\Email\Templates\PasswordResetLink.en.razor" />
+      <_ContentIncludedByDefault Remove="Infra\Email\Templates\_EmailLayout.razor" />
+    </ItemGroup>
+
 </Project>

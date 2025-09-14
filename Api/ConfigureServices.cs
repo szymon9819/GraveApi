@@ -1,5 +1,6 @@
 using Api.Domain.Entities;
 using Api.Infra;
+using Api.Infra.Email;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,9 @@ public static class ConfigureServices
             cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
 
         builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+
+        builder.Services.AddSingleton<IEmailDispatcher, SmtpEmailDispatcher>();
+        builder.Services.AddSingleton<IEmailSender<AppUser>, SmtpEmailSender>();
 
         builder.AddSwagger();
     }
@@ -56,6 +60,7 @@ public static class ConfigureServices
             .AddIdentityCore<AppUser>(o =>
             {
                 o.User.RequireUniqueEmail = true;
+                o.SignIn.RequireConfirmedEmail = true;
             })
             .AddRoles<AppRole>()
             .AddEntityFrameworkStores<AppDbContext>()
