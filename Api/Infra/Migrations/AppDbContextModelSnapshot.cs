@@ -172,9 +172,6 @@ namespace Api.Migrations
                     b.Property<Guid>("GraveId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("GraveId1")
-                        .HasColumnType("uuid");
-
                     b.Property<string>("PayloadJson")
                         .IsRequired()
                         .HasColumnType("jsonb");
@@ -195,8 +192,6 @@ namespace Api.Migrations
                         .HasColumnName("updated_at");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("GraveId1");
 
                     b.HasIndex("GraveId", "Status");
 
@@ -413,14 +408,10 @@ namespace Api.Migrations
             modelBuilder.Entity("Api.Domain.Entities.Correction", b =>
                 {
                     b.HasOne("Api.Domain.Entities.Grave", "Grave")
-                        .WithMany()
+                        .WithMany("Corrections")
                         .HasForeignKey("GraveId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("Api.Domain.Entities.Grave", null)
-                        .WithMany("Corrections")
-                        .HasForeignKey("GraveId1");
 
                     b.Navigation("Grave");
                 });

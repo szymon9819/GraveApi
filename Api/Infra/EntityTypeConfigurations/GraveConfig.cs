@@ -28,7 +28,7 @@ public static class GraveConfig
 
             e.HasIndex(x => new { x.CemeteryId, x.Section, x.Row, x.PlotNumber });
 
-            e.HasMany<Correction>()
+            e.HasMany(g => g.Corrections)
                 .WithOne(c => c.Grave)
                 .HasForeignKey(c => c.GraveId)
                 .OnDelete(DeleteBehavior.Cascade);

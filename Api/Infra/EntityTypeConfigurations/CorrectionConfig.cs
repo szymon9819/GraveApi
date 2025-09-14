@@ -10,8 +10,15 @@ public static class CorrectionConfig
         builder.Entity<Correction>(e =>
         {
             e.HasKey(x => x.Id);
-            e.Property(x => x.Reason).HasMaxLength(500);
-            e.Property(x => x.PayloadJson).HasColumnType("jsonb");
+
+            e.Property(x => x.GraveId)
+                .IsRequired();
+
+            e.Property(x => x.Reason)
+                .HasMaxLength(500);
+
+            e.Property(x => x.PayloadJson)
+                .HasColumnType("jsonb");
 
             e.Property(x => x.Status)
                 .HasConversion<int>()

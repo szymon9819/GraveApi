@@ -16,5 +16,5 @@ public class Grave
     public GeoLocation? Location { get; set; }
 
     public Cemetery Cemetery { get; set; } = default!;
-    public ICollection<Correction> Corrections { get; set; } = [];
+    public ICollection<Correction> Corrections { get; } = new List<Correction>();
 }
