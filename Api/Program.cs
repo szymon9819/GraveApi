@@ -8,7 +8,7 @@ builder.AddServices();
 
 var app = builder.Build();
 
-if (app.Environment.IsEnvironment("Test"))
+if (app.Environment.IsEnvironment("Test") || app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
