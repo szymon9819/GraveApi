@@ -1,12 +1,25 @@
 using Api.Domain.Entities;
 using Api.Infra.EntityTypeConfigurations;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Infra;
 
-public class AppDbContext : DbContext, IAppDbContext
+public class AppDbContext : IdentityDbContext<
+        AppUser,
+        AppRole,
+        Guid,
+        IdentityUserClaim<Guid>,
+        IdentityUserRole<Guid>,
+        IdentityUserLogin<Guid>,
+        IdentityRoleClaim<Guid>,
+        IdentityUserToken<Guid>>
+    , IAppDbContext
 {
-    public AppDbContext(DbContextOptions<AppDbContext> o) : base(o) { }
+    public AppDbContext(DbContextOptions<AppDbContext> o) : base(o)
+    {
+    }
 
     public DbSet<Cemetery> Cemeteries => Set<Cemetery>();
     public DbSet<Grave> Graves => Set<Grave>();
@@ -14,6 +27,11 @@ public class AppDbContext : DbContext, IAppDbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.ConfigureAppUser();
+        modelBuilder.ConfigureAppRole();
+
         modelBuilder.ConfigureCemetery();
         modelBuilder.ConfigureGrave();
         modelBuilder.ConfigureCorrection();

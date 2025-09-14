@@ -16,3 +16,6 @@ format-fix:
 	dotnet tool run dotnet-format GraveApi.sln
 
 verify: restore build format-check
+
+run-tests:
+	dotnet test --no-build --verbosity normal

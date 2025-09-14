@@ -1,5 +1,7 @@
+using Api.Domain.Entities;
 using Api.Infra;
 using FluentValidation;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 
@@ -10,14 +12,17 @@ public static class ConfigureServices
     public static void AddServices(this WebApplicationBuilder builder)
     {
         builder.AddConfig();
-
         builder.AddSerilog();
+
+        builder.Services.AddAuthorization();
         builder.AddDatabase();
+
+        builder.AddIdentity();
 
         builder.Services.AddMediatR(cfg =>
             cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
+
         builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
-        builder.Services.AddEndpointsApiExplorer();
 
         builder.AddSwagger();
     }
@@ -45,8 +50,25 @@ public static class ConfigureServices
         builder.Services.AddScoped<IAppDbContext, AppDbContext>();
     }
 
+    private static void AddIdentity(this WebApplicationBuilder builder)
+    {
+        builder.Services
+            .AddIdentityCore<AppUser>(o =>
+            {
+                o.User.RequireUniqueEmail = true;
+            })
+            .AddRoles<AppRole>()
+            .AddEntityFrameworkStores<AppDbContext>()
+            .AddDefaultTokenProviders()
+            .AddApiEndpoints();
+
+        builder.Services.AddAuthentication()
+            .AddBearerToken(IdentityConstants.BearerScheme);
+    }
+
     private static void AddSwagger(this WebApplicationBuilder builder)
     {
+        builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddOpenApi();
     }
 }
