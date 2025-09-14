@@ -6,6 +6,7 @@ using Api.Features.Cemeteries.CreateCemetery;
 using Api.Features.Cemeteries.DeleteCemetery;
 using Api.Features.Cemeteries.GetCemeteries;
 using Api.Features.Cemeteries.GetCemetery;
+using Api.Features.Client.UpdateClientProfile;
 
 namespace Api;
 
@@ -17,6 +18,7 @@ public static class EndpointRegistration
             .WithOpenApi();
 
         endpoints.MapAuthEndpoints();
+        endpoints.MapProfileEndpoints();
         endpoints.MapCemeteryEndpoints();
     }
 
@@ -27,6 +29,14 @@ public static class EndpointRegistration
             .MapIdentityApi<AppUser>();
     }
 
+    private static void MapProfileEndpoints(this IEndpointRouteBuilder app)
+    {
+        var endpoints = app.MapClientGroup("/profile")
+            .WithTags("Profile");
+
+        endpoints.MapEndpoint<UpdateClientProfile>();
+    }
+
     private static void MapCemeteryEndpoints(this IEndpointRouteBuilder app)
     {
         var endpoints = app.MapGroup("/cemeteries")
@@ -35,7 +45,7 @@ public static class EndpointRegistration
         endpoints.MapPublicGroup()
             .MapEndpoint<GetCemeteries>();
 
-        endpoints.MapAuthGroup()
+        endpoints.MapAdminGroup()
             .MapEndpoint<CreateCemetery>()
             .MapEndpoint<DeleteCemetery>()
             .MapEndpoint<GetCemetery>();
@@ -51,6 +61,12 @@ public static class EndpointRegistration
     {
         return app.MapGroup(prefix ?? string.Empty)
             .RequireAuthorization(policy => policy.RequireRole(RoleCode.Admin.GetName()));
+    }
+
+    private static RouteGroupBuilder MapClientGroup(this IEndpointRouteBuilder app, string? prefix = null)
+    {
+        return app.MapGroup(prefix ?? string.Empty)
+            .RequireAuthorization(policy => policy.RequireRole(RoleCode.Client.GetName()));
     }
 
     private static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)
