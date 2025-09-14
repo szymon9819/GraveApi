@@ -4,12 +4,17 @@ using System.Text;
 
 namespace Api.Infra.Email;
 
-public class SmtpEmailDispatcher(
-    IConfiguration cfg,
-    ILogger<SmtpEmailDispatcher> logger
-) : IEmailDispatcher
+public class SmtpEmailDispatcher : IEmailDispatcher
 {
-    private readonly SmtpSettings _settings = cfg.GetSection("Smtp").Get<SmtpSettings>()!;
+    private readonly ILogger<SmtpEmailDispatcher> logger;
+    private readonly SmtpSettings _settings;
+
+    public SmtpEmailDispatcher(IConfiguration cfg, ILogger<SmtpEmailDispatcher> logger)
+    {
+        this.logger = logger;
+
+        _settings = cfg.GetSection("Smtp").Get<SmtpSettings>()!;
+    }
 
     public async Task SendAsync(string to, string subject, string htmlBody, string? from = null,
         CancellationToken ct = default)
