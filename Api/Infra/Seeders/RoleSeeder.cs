@@ -1,3 +1,4 @@
+using Api.Common.Api.Extension;
 using Api.Domain.Entities;
 using Api.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
@@ -13,26 +14,29 @@ public class RoleSeeder
 
         var roles = new[]
         {
-            new { Name = "ADMIN",      Code = RoleCode.Admin },
-            new { Name = "CONTRACTOR", Code = RoleCode.Contractor },
-            new { Name = "CLIENT",     Code = RoleCode.Client }
+            RoleCode.Admin,
+            RoleCode.Contractor,
+            RoleCode.Client
         };
 
         foreach (var r in roles)
         {
-            var existing = await roleManager.FindByNameAsync(r.Name);
+            var existing = await roleManager.FindByNameAsync(r.GetName());
 
-            if (existing is null)
+            if (existing is not null)
             {
-                var role = new AppRole
-                {
-                    Id = Guid.NewGuid(),
-                    Name = r.Name,
-                    NormalizedName = r.Name,
-                    Code = r.Code
-                };
-                await roleManager.CreateAsync(role);
+                continue;
             }
+
+            var role = new AppRole
+            {
+                Id = Guid.NewGuid(),
+                Name = r.GetName(),
+                NormalizedName = r.GetName(),
+                Code = r
+            };
+
+            await roleManager.CreateAsync(role);
         }
     }
 }

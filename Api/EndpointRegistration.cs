@@ -1,5 +1,7 @@
 using Api.Common.Api;
+using Api.Common.Api.Extension;
 using Api.Domain.Entities;
+using Api.Domain.Enums;
 using Api.Features.Cemeteries.CreateCemetery;
 using Api.Features.Cemeteries.DeleteCemetery;
 using Api.Features.Cemeteries.GetCemeteries;
@@ -43,6 +45,12 @@ public static class EndpointRegistration
     {
         return app.MapGroup(prefix ?? string.Empty)
             .RequireAuthorization();
+    }
+
+    private static RouteGroupBuilder MapAdminGroup(this IEndpointRouteBuilder app, string? prefix = null)
+    {
+        return app.MapGroup(prefix ?? string.Empty)
+            .RequireAuthorization(policy => policy.RequireRole(RoleCode.Admin.GetName()));
     }
 
     private static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)

@@ -2,9 +2,10 @@ using System.Net;
 using System.Net.Http.Json;
 using Api.Features.Cemeteries.Common;
 using Api.Features.Cemeteries.CreateCemetery;
+using Api.IntegrationTests.Utils;
 using FluentAssertions;
 
-namespace Api.Tests.IntegrationTests.Cemeteries;
+namespace Api.IntegrationTests.Cemeteries;
 
 public class CreateCemeteryTests : BaseIntegrationTest
 {
@@ -27,6 +28,9 @@ public class CreateCemeteryTests : BaseIntegrationTest
             Longitude: 21.0122,
             Street: "Main St. 123"
         );
+
+        var adminUser = await AuthHelper.CreateAdminAsync();
+        await _client.ActingAsLoggedUserAsync(adminUser, AuthHelper);
 
         var response = await _client.PostAsJsonAsync("/api/cemeteries", command);
 
