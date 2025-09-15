@@ -8,6 +8,7 @@ using Api.Features.Cemeteries.GetCemeteries;
 using Api.Features.Cemeteries.GetCemetery;
 using Api.Features.Client.UpdateClientProfile;
 using Api.Features.Graves.GetGrave;
+using Api.Features.Graves.GetGravess;
 
 namespace Api;
 
@@ -57,11 +58,17 @@ public static class EndpointRegistration
 
     private static void MapGraveEndpoints(this IEndpointRouteBuilder app)
     {
-        var endpoints = app.MapGroup("/graves")
+        var graveEndpoints = app.MapGroup("/graves")
             .WithTags("Grave");
 
-        endpoints.MapAuthGroup()
+        graveEndpoints.MapAuthGroup()
             .MapEndpoint<GetGrave>();
+
+        var cemeteryGravesEndpoints = app.MapGroup("/cemeteries/{cemeteryId:guid}/graves")
+            .WithTags("Grave");
+
+        cemeteryGravesEndpoints.MapAuthGroup()
+            .MapEndpoint<GetGravesPaged>();
     }
 
     private static RouteGroupBuilder MapAuthGroup(this IEndpointRouteBuilder app, string? prefix = null)

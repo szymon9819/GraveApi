@@ -32,7 +32,6 @@ public class
                     c.GeoLocation
                 )
             )
-            .AsNoTracking()
             .ToPagedListAsync(request, cancellationToken);
     }
 }

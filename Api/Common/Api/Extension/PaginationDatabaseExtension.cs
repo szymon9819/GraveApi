@@ -11,7 +11,6 @@ public static class PaginationDatabaseExtension
         CancellationToken cancellationToken = default
     ) where TRequest : IPagedRequest
     {
-
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(request.Page, 0);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(request.PageSize, 0);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(request.PageSize, IPagedRequest.MaxPageSize);
