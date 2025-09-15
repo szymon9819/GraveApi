@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Graves.GetGravess;
 
-public class GetGravesPaged: IEndpoint
+public class GetGravesPaged : IEndpoint
 {
     public static void Map(IEndpointRouteBuilder app)
     {
