@@ -17,7 +17,6 @@ namespace Api.Features.Cemeteries.GetCemetery
         public async Task<CemeteryDetailsDto?> Handle(GetCemeteryCommand request, CancellationToken cancellationToken)
         {
             return await _dbContext.Cemeteries
-                .AsNoTracking()
                 .Where(c => c.Id == request.CemeteryId)
                 .Select(c => new CemeteryDetailsDto(
                     c.Id,
