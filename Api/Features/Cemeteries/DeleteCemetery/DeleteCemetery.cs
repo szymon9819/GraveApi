@@ -1,5 +1,5 @@
 using Api.Common.Api;
-using MediatR;
+using Api.Common.CQRS;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Cemeteries.DeleteCemetery;
@@ -14,12 +14,12 @@ public class DeleteCemetery : IEndpoint
 
     private static async Task<Results<NoContent, NotFound>> Handle(
         Guid cemeteryId,
-        ISender sender,
+        ICommandHandler<DeleteCemeteryCommand, bool> commandHandler,
         CancellationToken cancellationToken)
     {
         var command = new DeleteCemeteryCommand(cemeteryId);
 
-        bool isDeleted = await sender.Send(command, cancellationToken);
+        bool isDeleted = await commandHandler.Handle(command, cancellationToken);
 
         if (!isDeleted)
         {

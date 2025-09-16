@@ -1,7 +1,7 @@
 using Api.Common.Api;
 using Api.Common.Api.Extension;
+using Api.Common.CQRS;
 using Api.Features.Common;
-using MediatR;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Client.UpdateClientProfile;
@@ -18,13 +18,13 @@ public class UpdateClientProfile : IEndpoint
     private static async Task<Ok<ClientDto>> Handle(
         Guid id,
         UpdateClientProfileCommand command,
-        ISender sender,
+        ICommandHandler<UpdateClientProfileCommand, ClientDto> commandHandler,
         CancellationToken cancellationToken
     )
     {
         command.UserId = id;
 
-        ClientDto clientDto = await sender.Send(command, cancellationToken);
+        ClientDto clientDto = await commandHandler.Handle(command, cancellationToken);
 
         return TypedResults.Ok(clientDto);
     }

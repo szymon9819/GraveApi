@@ -1,3 +1,5 @@
+using System.Reflection;
+using Api.Common.CQRS;
 using Api.Domain.Entities;
 using Api.Infra;
 using Api.Infra.Email;
@@ -19,10 +21,7 @@ public static class ConfigureServices
         builder.AddDatabase();
 
         builder.AddIdentity();
-
-        builder.Services.AddMediatR(cfg =>
-            cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
-
+        builder.AddCqrs();
         builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 
         builder.Services.AddSingleton<IEmailDispatcher, SmtpEmailDispatcher>();
@@ -75,5 +74,38 @@ public static class ConfigureServices
     {
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddOpenApi();
+    }
+
+    private static void AddCqrs(this WebApplicationBuilder builder)
+    {
+        var assembliesToScan = new[] { typeof(Program).Assembly };
+
+        var cqrsTypes = new[] { typeof(ICommandHandler<>), typeof(ICommandHandler<,>), typeof(IQueryHandler<,>) };
+
+        var handlerTypes = assembliesToScan
+            .SelectMany(a => a.DefinedTypes)
+            .Where(type =>
+                type.IsClass &&
+                !type.IsAbstract &&
+                !type.IsGenericType
+            )
+            .Select(typeInfo => new
+            {
+                Implementation = typeInfo,
+                Interfaces = typeInfo.GetInterfaces()
+                    .Where(type => type.IsGenericType &&
+                                   cqrsTypes.Contains(type.GetGenericTypeDefinition())
+                    )
+            });
+
+        var services = builder.Services;
+
+        foreach (var typeInfo in handlerTypes)
+        {
+            foreach (var @interface in typeInfo.Interfaces)
+            {
+                services.AddScoped(@interface, typeInfo.Implementation.AsType());
+            }
+        }
     }
 }

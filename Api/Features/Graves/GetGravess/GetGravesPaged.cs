@@ -1,7 +1,7 @@
 using Api.Common.Api;
 using Api.Common.Api.Extension;
+using Api.Common.CQRS;
 using Api.Features.Common;
-using MediatR;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Graves.GetGravess;
@@ -16,10 +16,11 @@ public class GetGravesPaged : IEndpoint
     }
 
     private static async Task<Ok<PagedList<GraveDetailsDto>>> Handle(
-        [AsParameters] GetGravesCommand command,
-        ISender sender)
+        [AsParameters] GetGravesQuery query,
+        IQueryHandler<GetGravesQuery, PagedList<GraveDetailsDto>> queryHandler,
+        CancellationToken cancellationToken)
     {
-        var graves = await sender.Send(command);
+        PagedList<GraveDetailsDto> graves = await queryHandler.Handle(query, cancellationToken);
 
         return TypedResults.Ok(graves);
     }

@@ -1,8 +1,8 @@
+using Api.Common.CQRS;
 using Api.Features.Cemeteries.Common;
-using MediatR;
 
 namespace Api.Features.Cemeteries.GetCemetery;
 
-public record GetCemeteryCommand(
+public record GetCemeteryQuery(
     Guid CemeteryId
-) : IRequest<CemeteryDetailsDto?>;
+) : IQuery<CemeteryDetailsDto?>;

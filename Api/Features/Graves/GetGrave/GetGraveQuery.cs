@@ -1,8 +1,8 @@
+using Api.Common.CQRS;
 using Api.Features.Common;
-using MediatR;
 
 namespace Api.Features.Graves.GetGrave;
 
-public record GetGraveCommand(
+public record GetGraveQuery(
     Guid GraveId
-) : IRequest<GraveDetailsDto?>;
+) : IQuery<GraveDetailsDto?>;

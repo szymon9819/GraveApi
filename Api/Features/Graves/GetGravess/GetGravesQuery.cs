@@ -1,12 +1,12 @@
 using Api.Common.Api.Extension;
 using Api.Common.Api.Requests;
+using Api.Common.CQRS;
 using Api.Features.Common;
-using MediatR;
 
 namespace Api.Features.Graves.GetGravess;
 
-public record GetGravesCommand(
+public record GetGravesQuery(
     Guid CemeteryId,
     int Page,
     int PageSize
-) : IRequest<PagedList<GraveDetailsDto>>, IPagedRequest;
+) : IQuery<PagedList<GraveDetailsDto>>, IPagedRequest;

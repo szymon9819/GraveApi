@@ -1,6 +1,6 @@
 using Api.Common.Api;
+using Api.Common.CQRS;
 using Api.Features.Common;
-using MediatR;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Graves.GetGrave;
@@ -15,13 +15,13 @@ public class GetGrave : IEndpoint
 
     private static async Task<Results<Ok<GraveDetailsDto>, NotFound>> Handle(
         Guid graveId,
-        ISender sender,
+        IQueryHandler<GetGraveQuery, GraveDetailsDto?> queryHandler,
         CancellationToken cancellationToken
     )
     {
-        var command = new GetGraveCommand(graveId);
+        var query = new GetGraveQuery(graveId);
 
-        GraveDetailsDto? graveDetails = await sender.Send(command, cancellationToken);
+        GraveDetailsDto? graveDetails = await queryHandler.Handle(query, cancellationToken);
 
         if (graveDetails is null)
         {

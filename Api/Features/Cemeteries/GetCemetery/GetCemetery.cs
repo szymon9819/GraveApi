@@ -1,6 +1,6 @@
 using Api.Common.Api;
+using Api.Common.CQRS;
 using Api.Features.Cemeteries.Common;
-using MediatR;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Cemeteries.GetCemetery;
@@ -15,12 +15,13 @@ public class GetCemetery : IEndpoint
 
     private static async Task<Results<Ok<CemeteryDetailsDto>, NotFound>> Handle(
         Guid cemeteryId,
-        ISender sender,
+        IQueryHandler<GetCemeteryQuery, CemeteryDetailsDto?> queryHandler,
         CancellationToken cancellationToken
     )
     {
-        var command = new GetCemeteryCommand(cemeteryId);
-        CemeteryDetailsDto? cemeteryDetails = await sender.Send(command, cancellationToken);
+        var query = new GetCemeteryQuery(cemeteryId);
+
+        CemeteryDetailsDto? cemeteryDetails = await queryHandler.Handle(query, cancellationToken);
 
         if (cemeteryDetails is null)
         {

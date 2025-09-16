@@ -5,11 +5,10 @@ echo "👉 dotnet restore"
 dotnet restore
 
 echo "👉 dotnet build -warnaserror"
-dotnet build -warnaserror
+dotnet build --no-restore -warnaserror
 
 echo "👉 dotnet tool restore"
 dotnet tool restore
 
 echo "👉 dotnet format GraveApi.sln --verify-no-changes"
-
-dotnet tool run dotnet-format GraveApi.sln --check
+dotnet format GraveApi.sln --no-restore --verify-no-changes

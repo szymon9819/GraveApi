@@ -1,5 +1,5 @@
+using Api.Common.CQRS;
 using Api.Features.Cemeteries.Common;
-using MediatR;
 
 namespace Api.Features.Cemeteries.CreateCemetery;
 
@@ -11,4 +11,4 @@ public record CreateCemeteryCommand(
     double Latitude,
     double Longitude,
     string? Street
-) : IRequest<CemeteryDetailsDto>;
+) : ICommand<CemeteryDetailsDto>;

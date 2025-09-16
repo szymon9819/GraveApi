@@ -1,25 +1,25 @@
 using Api.Common.Api.Extension;
+using Api.Common.CQRS;
 using Api.Features.Common;
 using Api.Infra;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Features.Graves.GetGravess;
 
-public class GetGravesCommandHandler : IRequestHandler<GetGravesCommand, PagedList<GraveDetailsDto>>
+public class GetGravesQueryHandler : IQueryHandler<GetGravesQuery, PagedList<GraveDetailsDto>>
 {
     private readonly IAppDbContext _appDbContext;
 
-    public GetGravesCommandHandler(IAppDbContext appDbContext)
+    public GetGravesQueryHandler(IAppDbContext appDbContext)
     {
         _appDbContext = appDbContext;
     }
 
-    public async Task<PagedList<GraveDetailsDto>> Handle(GetGravesCommand request, CancellationToken cancellationToken)
+    public async Task<PagedList<GraveDetailsDto>> Handle(GetGravesQuery query, CancellationToken cancellationToken)
     {
         return await _appDbContext.Graves
             .AsNoTracking()
-            .Where(g => g.CemeteryId == request.CemeteryId)
+            .Where(g => g.CemeteryId == query.CemeteryId)
             .Select(grave => new GraveDetailsDto(
                     grave.Id,
                     grave.CemeteryId,
@@ -29,6 +29,6 @@ public class GetGravesCommandHandler : IRequestHandler<GetGravesCommand, PagedLi
                     grave.BestPhotoUrl,
                     grave.Location
                 )
-            ).ToPagedListAsync(request, cancellationToken);
+            ).ToPagedListAsync(query, cancellationToken);
     }
 }

@@ -1,12 +1,12 @@
+using Api.Common.CQRS;
 using Api.Domain.Entities;
 using Api.Features.Common;
 using Api.Infra;
-using MediatR;
 using Microsoft.AspNetCore.Identity;
 
 namespace Api.Features.Client.UpdateClientProfile;
 
-public class UpdateClientProfileCommandHandler : IRequestHandler<UpdateClientProfileCommand, ClientDto>
+public class UpdateClientProfileCommandHandler : ICommandHandler<UpdateClientProfileCommand, ClientDto>
 {
     private readonly UserManager<AppUser> _userManager;
     private readonly IAppDbContext _dbContext;
