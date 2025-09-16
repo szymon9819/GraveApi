@@ -1,7 +1,7 @@
-using MediatR;
+using Api.Common.CQRS;
 
 namespace Api.Features.Cemeteries.DeleteCemetery;
 
 public record DeleteCemeteryCommand(
     Guid CemeteryId
-) : IRequest<bool>;
+) : ICommand<bool>;

@@ -1,20 +1,20 @@
+using Api.Common.CQRS;
 using Api.Features.Cemeteries.Common;
 using Api.Infra;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Features.Cemeteries.GetCemetery
 {
-    public class GetCemeteryCommandHandler : IRequestHandler<GetCemeteryCommand, CemeteryDetailsDto?>
+    public class GetCemeteryQueryHandler : IQueryHandler<GetCemeteryQuery, CemeteryDetailsDto?>
     {
         private readonly IAppDbContext _dbContext;
 
-        public GetCemeteryCommandHandler(IAppDbContext dbContext)
+        public GetCemeteryQueryHandler(IAppDbContext dbContext)
         {
             _dbContext = dbContext;
         }
 
-        public async Task<CemeteryDetailsDto?> Handle(GetCemeteryCommand request, CancellationToken cancellationToken)
+        public async Task<CemeteryDetailsDto?> Handle(GetCemeteryQuery request, CancellationToken cancellationToken)
         {
             return await _dbContext.Cemeteries
                 .Where(c => c.Id == request.CemeteryId)

@@ -1,21 +1,21 @@
+using Api.Common.CQRS;
 using Api.Features.Common;
 using Api.Infra;
-using MediatR;
 
 namespace Api.Features.Graves.GetGrave;
 
-public class GetGraveCommandHandler : IRequestHandler<GetGraveCommand, GraveDetailsDto?>
+public class GetGraveQueryHandler : IQueryHandler<GetGraveQuery, GraveDetailsDto?>
 {
     private readonly IAppDbContext _dbContext;
 
-    public GetGraveCommandHandler(
+    public GetGraveQueryHandler(
         IAppDbContext dbContext
     )
     {
         _dbContext = dbContext;
     }
 
-    public async Task<GraveDetailsDto?> Handle(GetGraveCommand request, CancellationToken cancellationToken)
+    public async Task<GraveDetailsDto?> Handle(GetGraveQuery request, CancellationToken cancellationToken)
     {
         var grave = await _dbContext.Graves.FindAsync(request.GraveId);
 

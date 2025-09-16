@@ -1,10 +1,10 @@
+using Api.Common.CQRS;
 using Api.Infra;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Features.Cemeteries.DeleteCemetery;
 
-public class DeleteCemeteryCommandHandler : IRequestHandler<DeleteCemeteryCommand, bool>
+public class DeleteCemeteryCommandHandler : ICommandHandler<DeleteCemeteryCommand, bool>
 {
     IAppDbContext _dbContext;
 

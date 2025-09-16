@@ -1,5 +1,5 @@
+using Api.Common.CQRS;
 using Api.Features.Common;
-using MediatR;
 
 namespace Api.Features.Client.UpdateClientProfile;
 
@@ -9,7 +9,7 @@ public record UpdateClientProfileCommand(
     string AddressStreet,
     string AddressCity,
     string AddressPostal
-) : IRequest<ClientDto>
+) : ICommand<ClientDto>
 {
     public Guid UserId { get; set; }
 };

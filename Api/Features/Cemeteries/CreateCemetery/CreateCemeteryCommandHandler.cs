@@ -1,12 +1,12 @@
+using Api.Common.CQRS;
 using Api.Domain.Entities;
 using Api.Domain.ValueObjects;
 using Api.Features.Cemeteries.Common;
 using Api.Infra;
-using MediatR;
 
 namespace Api.Features.Cemeteries.CreateCemetery;
 
-public sealed class CreateCemeteryCommandHandler : IRequestHandler<CreateCemeteryCommand, CemeteryDetailsDto>
+public sealed class CreateCemeteryCommandHandler : ICommandHandler<CreateCemeteryCommand, CemeteryDetailsDto>
 {
     private readonly IAppDbContext _dbContext;
 
