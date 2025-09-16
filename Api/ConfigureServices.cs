@@ -78,7 +78,7 @@ public static class ConfigureServices
 
     private static void AddCqrs(this WebApplicationBuilder builder)
     {
-        var assembliesToScan = new[] { Assembly.GetEntryAssembly()! };
+        var assembliesToScan = new[] { typeof(Program).Assembly };
 
         var cqrsTypes = new[] { typeof(ICommandHandler<>), typeof(ICommandHandler<,>), typeof(IQueryHandler<,>) };
 

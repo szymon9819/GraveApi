@@ -13,7 +13,6 @@ public abstract class BaseIntegrationTest
     private readonly IntegrationTestWebAppFactory _factory;
     private readonly IServiceScope _scope;
     protected readonly AppDbContext DbContext;
-    protected readonly ISender Sender;
     protected readonly TestAuthHelper<AppUser, Guid> AuthHelper;
 
     protected BaseIntegrationTest(IntegrationTestWebAppFactory factory)
@@ -22,7 +21,6 @@ public abstract class BaseIntegrationTest
         _scope = factory.Services.CreateScope();
 
         DbContext = _scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        Sender = _scope.ServiceProvider.GetRequiredService<ISender>();
         AuthHelper = _scope.ServiceProvider.GetRequiredService<TestAuthHelper<AppUser, Guid>>();
     }
 
