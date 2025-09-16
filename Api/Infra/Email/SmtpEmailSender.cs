@@ -18,11 +18,9 @@ public sealed class SmtpEmailSender : IEmailSender<AppUser>
     {
         var subject = "Confirm your email";
         var html = $"""
-                    < p > Hi { WebUtility.HtmlEncode(user.UserName)}
-        !</ p >
-
-< p > Please confirm your account by<a href= "{confirmationLink}" > clicking here</ a >.</ p >
-""";
+                        <p>Hi {WebUtility.HtmlEncode(user.UserName)}!</p>
+                        <p>Please confirm your account by <a href="{confirmationLink}">clicking here</a>.</p>
+                    """;
 
         await _emailDispatcher.SendAsync(email, subject, html);
     }
@@ -31,11 +29,9 @@ public sealed class SmtpEmailSender : IEmailSender<AppUser>
     {
         var subject = "Reset your password";
         var html = $"""
-                    < p > Hi { WebUtility.HtmlEncode(user.UserName)}
-        !</ p >
-
-< p > You can reset your password by < a href = "{resetLink}" > clicking here </ a >.</ p >
-""";
+                        <p>Hi {WebUtility.HtmlEncode(user.UserName)}!</p>
+                        <p>You can reset your password by <a href="{resetLink}">clicking here</a>.</p>
+                    """;
 
         await _emailDispatcher.SendAsync(email, subject, html);
     }
@@ -44,13 +40,10 @@ public sealed class SmtpEmailSender : IEmailSender<AppUser>
     {
         var subject = "Password reset code";
         var html = $"""
-                    < p > Hi { WebUtility.HtmlEncode(user.UserName)}
-        !</ p >
-
-< p > Your password reset code is:</ p >
-
-< h2 style = "letter-spacing:2px" >{ WebUtility.HtmlEncode(resetCode)}</ h2 >
-""";
+                        <p>Hi {WebUtility.HtmlEncode(user.UserName)}!</p>
+                        <p>Your password reset code is:</p>
+                        <h2 style="letter-spacing:2px">{WebUtility.HtmlEncode(resetCode)}</h2>
+                    """;
 
         await _emailDispatcher.SendAsync(email, subject, html);
     }
