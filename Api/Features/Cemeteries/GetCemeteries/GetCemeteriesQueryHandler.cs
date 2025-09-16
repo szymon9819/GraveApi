@@ -16,12 +16,12 @@ public class
     }
 
     // todo Add dedicated column for grave amount and update it on create/delete actions
-
     public async Task<PagedList<CemeteryDetailsWithGraveAmountDto>> Handle(
         GetCemeteriesQuery request,
         CancellationToken cancellationToken)
     {
         return await _dbContext.Cemeteries
+            .AsNoTracking()
             .Include(c => c.Address)
             .Include(c => c.Graves)
             .Select(c => new CemeteryDetailsWithGraveAmountDto(
@@ -32,7 +32,6 @@ public class
                     c.GeoLocation
                 )
             )
-            .AsNoTracking()
             .ToPagedListAsync(request, cancellationToken);
     }
 }
