@@ -209,6 +209,9 @@ namespace Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int>("ApprovalStatus")
+                        .HasColumnType("integer");
+
                     b.Property<string>("BestPhotoUrl")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
@@ -232,6 +235,8 @@ namespace Api.Migrations
                         .HasColumnType("character varying(64)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CemeteryId", "ApprovalStatus");
 
                     b.HasIndex("CemeteryId", "Section", "Row", "PlotNumber");
 
@@ -452,7 +457,8 @@ namespace Api.Migrations
 
                     b.Navigation("Cemetery");
 
-                    b.Navigation("Location");
+                    b.Navigation("Location")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>

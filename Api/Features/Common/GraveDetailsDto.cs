@@ -8,6 +8,6 @@ public record GraveDetailsDto(
     string Section,
     string Row,
     string PlotNumber,
-    string? PhotoUrl,
-    GeoLocation? Location
+    GeoLocation Location,
+    string? PhotoUrl
 );

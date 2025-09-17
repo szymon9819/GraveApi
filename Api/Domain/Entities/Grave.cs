@@ -1,3 +1,4 @@
+using Api.Domain.Enums;
 using Api.Domain.ValueObjects;
 
 namespace Api.Domain.Entities;
@@ -10,10 +11,9 @@ public class Grave
     public string Section { get; set; } = "";
     public string Row { get; set; } = "";
     public string PlotNumber { get; set; } = "";
-
+    public GeoLocation Location { get; set; } = default!;
+    public GraveApprovalStatus ApprovalStatus { get; set; } = GraveApprovalStatus.Pending;
     public string? BestPhotoUrl { get; set; }
-
-    public GeoLocation? Location { get; set; }
 
     public Cemetery Cemetery { get; set; } = default!;
     public ICollection<Correction> Corrections { get; } = new List<Correction>();

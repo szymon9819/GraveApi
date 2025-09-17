@@ -1,4 +1,5 @@
 using Api.Common.CQRS;
+using Api.Domain.ValueObjects;
 using Api.Features.Common;
 using Api.Infra;
 
@@ -27,10 +28,8 @@ public class CreateGraveCommandHandler : ICommandHandler<CreateGraveCommand, Gra
             Section = command.Section,
             Row = command.Row,
             PlotNumber = command.PlotNumber,
-            BestPhotoUrl = command.PhotoUrl,
-            Location = command.Longitude.HasValue && command.Latitude.HasValue
-                ? new Domain.ValueObjects.GeoLocation(command.Longitude.Value, command.Latitude.Value)
-                : null
+            Location = new GeoLocation(command.Longitude, command.Latitude),
+            BestPhotoUrl = command.PhotoUrl
         };
 
         await _dbContext.Graves.AddAsync(grave, cancellationToken);
@@ -42,8 +41,8 @@ public class CreateGraveCommandHandler : ICommandHandler<CreateGraveCommand, Gra
             grave.Section,
             grave.Row,
             grave.PlotNumber,
-            grave.BestPhotoUrl,
-            grave.Location
+            grave.Location,
+            grave.BestPhotoUrl
         );
     }
 }

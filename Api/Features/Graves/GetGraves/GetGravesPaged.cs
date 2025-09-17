@@ -4,7 +4,7 @@ using Api.Common.CQRS;
 using Api.Features.Common;
 using Microsoft.AspNetCore.Http.HttpResults;
 
-namespace Api.Features.Graves.GetGravess;
+namespace Api.Features.Graves.GetGraves;
 
 public class GetGravesPaged : IEndpoint
 {

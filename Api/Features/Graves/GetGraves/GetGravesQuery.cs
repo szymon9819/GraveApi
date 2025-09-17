@@ -3,7 +3,7 @@ using Api.Common.Api.Requests;
 using Api.Common.CQRS;
 using Api.Features.Common;
 
-namespace Api.Features.Graves.GetGravess;
+namespace Api.Features.Graves.GetGraves;
 
 public record GetGravesQuery(
     Guid CemeteryId,
