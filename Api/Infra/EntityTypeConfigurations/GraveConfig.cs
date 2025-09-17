@@ -14,6 +14,7 @@ public static class GraveConfig
             e.Property(x => x.Section).HasMaxLength(64);
             e.Property(x => x.Row).HasMaxLength(64);
             e.Property(x => x.PlotNumber).HasMaxLength(64);
+            e.Property(x => x.ApprovalStatus).HasConversion<int>().IsRequired();
             e.Property(x => x.BestPhotoUrl).HasMaxLength(1000);
 
             e.OwnsOne(x => x.Location, loc =>
@@ -24,9 +25,10 @@ public static class GraveConfig
                 loc.Property(p => p.Longitude)
                     .HasColumnName("lng")
                     .HasColumnType("double precision");
-            });
+            }).Navigation(x => x.Location).IsRequired();
 
             e.HasIndex(x => new { x.CemeteryId, x.Section, x.Row, x.PlotNumber });
+            e.HasIndex(x => new { x.CemeteryId, x.ApprovalStatus });
 
             e.HasMany(g => g.Corrections)
                 .WithOne(c => c.Grave)

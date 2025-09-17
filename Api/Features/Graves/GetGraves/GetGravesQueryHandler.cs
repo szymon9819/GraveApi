@@ -4,7 +4,7 @@ using Api.Features.Common;
 using Api.Infra;
 using Microsoft.EntityFrameworkCore;
 
-namespace Api.Features.Graves.GetGravess;
+namespace Api.Features.Graves.GetGraves;
 
 public class GetGravesQueryHandler : IQueryHandler<GetGravesQuery, PagedList<GraveDetailsDto>>
 {
@@ -26,8 +26,8 @@ public class GetGravesQueryHandler : IQueryHandler<GetGravesQuery, PagedList<Gra
                     grave.Section,
                     grave.Row,
                     grave.PlotNumber,
-                    grave.BestPhotoUrl,
-                    grave.Location
+                    grave.Location,
+                    grave.BestPhotoUrl
                 )
             ).ToPagedListAsync(query, cancellationToken);
     }

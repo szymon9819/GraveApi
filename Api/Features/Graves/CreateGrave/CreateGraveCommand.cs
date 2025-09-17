@@ -8,7 +8,7 @@ public record CreateGraveCommand(
     string Section,
     string Row,
     string PlotNumber,
-    string? PhotoUrl,
-    double? Longitude,
-    double? Latitude
+    double Longitude,
+    double Latitude,
+    string? PhotoUrl
     ) : ICommand<GraveDetailsDto>;

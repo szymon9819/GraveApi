@@ -10,7 +10,7 @@ using Api.Features.Cemeteries.GetCemetery;
 using Api.Features.Client.UpdateClientProfile;
 using Api.Features.Graves.CreateGrave;
 using Api.Features.Graves.GetGrave;
-using Api.Features.Graves.GetGravess;
+using Api.Features.Graves.GetGraves;
 
 namespace Api;
 

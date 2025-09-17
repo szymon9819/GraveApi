@@ -13,22 +13,11 @@ public class CreateGraveValidator : AbstractValidator<CreateGraveCommand>
         RuleFor(x => x.PhotoUrl).MaximumLength(2048)
             .When(x => !string.IsNullOrEmpty(x.PhotoUrl));
 
-        RuleFor(x => new { x.Longitude, x.Latitude })
-            .Must(coords =>
-            {
-                if (coords.Longitude.HasValue && coords.Latitude.HasValue)
-                {
-                    return false;
-                }
-
-                if (!coords.Longitude.HasValue && !coords.Latitude.HasValue)
-                {
-                    return true;
-                }
-
-                return coords.Longitude >= -180 && coords.Longitude <= 180 &&
-                       coords.Latitude >= -90 && coords.Latitude <= 90;
-            })
-            .WithMessage("Both Longitude and Latitude must be provided together and within valid ranges.");
+        RuleFor(x => x.Latitude).NotEmpty()
+            .Must(latitude => latitude >= -90 && latitude <= 90)
+            .WithMessage("Latitude must be between -90 and 90.");
+        RuleFor(x => x.Longitude).NotEmpty()
+            .Must(longitude => longitude >= -180 && longitude <= 180)
+            .WithMessage("Longitude must be between -180 and 180.");
     }
 }
