@@ -1,4 +1,4 @@
-using System.Reflection;
+using Api.Application.Registration;
 using Api.Common.CQRS;
 using Api.Domain.Entities;
 using Api.Infra;
@@ -26,6 +26,8 @@ public static class ConfigureServices
 
         builder.Services.AddSingleton<IEmailDispatcher, SmtpEmailDispatcher>();
         builder.Services.AddSingleton<IEmailSender<AppUser>, SmtpEmailSender>();
+
+        builder.Services.AddScoped<IRegistrationEmailService, RegistrationEmailService>();
 
         builder.AddSwagger();
     }
