@@ -1,7 +1,3 @@
-using System.IdentityModel.Tokens.Jwt;
-using System.Net.Http.Headers;
-using System.Security.Claims;
-using System.Text;
 using System.Text.Json;
 using Api.Common.Api.Extension;
 using Api.Domain.Entities;
@@ -10,9 +6,7 @@ using Api.Infra;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.IdentityModel.Tokens;
 
 namespace Api.IntegrationTests.Utils;
 
@@ -47,7 +41,17 @@ public sealed class TestAuthHelper<TUser, TKey>
             return existing;
         }
 
-        var user = new AppUser { UserName = email, Email = email, EmailConfirmed = true };
+        var user = new AppUser
+        {
+            UserName = email,
+            Email = email,
+            EmailConfirmed = true,
+            FirstName = "John",
+            LastName = "Doe",
+            AddressStreet = "Street 12",
+            AddressCity = "Warsaw",
+            AddressPostal = "10-122"
+        };
 
         var create = await userManager.CreateAsync(user, password);
         if (!create.Succeeded)
