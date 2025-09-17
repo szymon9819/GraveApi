@@ -34,7 +34,7 @@ public class UpdateClientProfileTests : BaseIntegrationTest
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        var dto = await response.Content.ReadFromJsonAsync<ClientDto>();
+        var dto = await response.Content.ReadFromJsonAsync<ClientDetailsDto>();
 
         dto!.Id.Should().NotBeEmpty();
         dto.FirstName.Should().Be(command.FirstName);

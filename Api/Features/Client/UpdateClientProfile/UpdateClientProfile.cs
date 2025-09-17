@@ -15,17 +15,17 @@ public class UpdateClientProfile : IEndpoint
             .WithRequestValidation<UpdateClientProfileValidator>();
     }
 
-    private static async Task<Ok<ClientDto>> Handle(
+    private static async Task<Ok<ClientDetailsDto>> Handle(
         Guid id,
         UpdateClientProfileCommand command,
-        ICommandHandler<UpdateClientProfileCommand, ClientDto> commandHandler,
+        ICommandHandler<UpdateClientProfileCommand, ClientDetailsDto> commandHandler,
         CancellationToken cancellationToken
     )
     {
         command.UserId = id;
 
-        ClientDto clientDto = await commandHandler.Handle(command, cancellationToken);
+        ClientDetailsDto clientDetailsDto = await commandHandler.Handle(command, cancellationToken);
 
-        return TypedResults.Ok(clientDto);
+        return TypedResults.Ok(clientDetailsDto);
     }
 }

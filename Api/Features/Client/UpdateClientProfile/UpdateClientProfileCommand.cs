@@ -9,7 +9,7 @@ public record UpdateClientProfileCommand(
     string AddressStreet,
     string AddressCity,
     string AddressPostal
-) : ICommand<ClientDto>
+) : ICommand<ClientDetailsDto>
 {
     public Guid UserId { get; set; }
 };

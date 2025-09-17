@@ -1,3 +1,4 @@
+using Api.Application.Mappers;
 using Api.Common.CQRS;
 using Api.Domain.Entities;
 using Api.Features.Common;
@@ -6,7 +7,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Api.Features.Client.UpdateClientProfile;
 
-public class UpdateClientProfileCommandHandler : ICommandHandler<UpdateClientProfileCommand, ClientDto>
+public class UpdateClientProfileCommandHandler : ICommandHandler<UpdateClientProfileCommand, ClientDetailsDto>
 {
     private readonly UserManager<AppUser> _userManager;
     private readonly IAppDbContext _dbContext;
@@ -19,7 +20,7 @@ public class UpdateClientProfileCommandHandler : ICommandHandler<UpdateClientPro
         _dbContext = dbContext;
     }
 
-    public async Task<ClientDto> Handle(UpdateClientProfileCommand request, CancellationToken cancellationToken)
+    public async Task<ClientDetailsDto> Handle(UpdateClientProfileCommand request, CancellationToken cancellationToken)
     {
         var client = await _userManager.FindByIdAsync(request.UserId.ToString());
 
@@ -36,13 +37,6 @@ public class UpdateClientProfileCommandHandler : ICommandHandler<UpdateClientPro
 
         await _userManager.UpdateAsync(client);
 
-        return new ClientDto(
-            client.Id,
-            client.FirstName,
-            client.LastName,
-            client.AddressStreet,
-            client.AddressCity,
-            client.AddressPostal
-        );
+        return ClientDetailsDtoMapper.MapFromAppUser(client);
     }
 }

@@ -1,6 +1,6 @@
 namespace Api.Features.Common;
 
-public record ClientDto(
+public record ClientDetailsDto(
     Guid Id,
     string FirstName,
     string LastName,
