@@ -243,6 +243,85 @@ namespace Api.Migrations
                     b.ToTable("Graves", "identity");
                 });
 
+            modelBuilder.Entity("Api.Domain.Entities.Order", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CemeteryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ContractorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("GraveId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<DateTime>("RequestedAtDateUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("smallint");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CemeteryId");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("ContractorId");
+
+                    b.HasIndex("GraveId");
+
+                    b.HasIndex("RequestedAtDateUtc");
+
+                    b.HasIndex("ClientId", "Status");
+
+                    b.HasIndex("ContractorId", "Status");
+
+                    b.HasIndex("GraveId", "Status");
+
+                    b.ToTable("Orders", "identity");
+                });
+
+            modelBuilder.Entity("Api.Domain.Entities.OrderItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("OrderId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Quantity")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1);
+
+                    b.Property<byte>("ServiceCode")
+                        .HasColumnType("smallint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("OrderItems", "identity");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.Property<int>("Id")
@@ -461,6 +540,47 @@ namespace Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Api.Domain.Entities.Order", b =>
+                {
+                    b.HasOne("Api.Domain.Entities.Cemetery", "Cemetery")
+                        .WithMany()
+                        .HasForeignKey("CemeteryId");
+
+                    b.HasOne("Api.Domain.Entities.AppUser", "Client")
+                        .WithMany("ClientOrders")
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Api.Domain.Entities.AppUser", "Contractor")
+                        .WithMany("ContractorOrders")
+                        .HasForeignKey("ContractorId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Api.Domain.Entities.Grave", "Grave")
+                        .WithMany("Orders")
+                        .HasForeignKey("GraveId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Cemetery");
+
+                    b.Navigation("Client");
+
+                    b.Navigation("Contractor");
+
+                    b.Navigation("Grave");
+                });
+
+            modelBuilder.Entity("Api.Domain.Entities.OrderItem", b =>
+                {
+                    b.HasOne("Api.Domain.Entities.Order", "Order")
+                        .WithMany("Items")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.HasOne("Api.Domain.Entities.AppRole", null)
@@ -512,6 +632,13 @@ namespace Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Api.Domain.Entities.AppUser", b =>
+                {
+                    b.Navigation("ClientOrders");
+
+                    b.Navigation("ContractorOrders");
+                });
+
             modelBuilder.Entity("Api.Domain.Entities.Cemetery", b =>
                 {
                     b.Navigation("Graves");
@@ -520,6 +647,13 @@ namespace Api.Migrations
             modelBuilder.Entity("Api.Domain.Entities.Grave", b =>
                 {
                     b.Navigation("Corrections");
+
+                    b.Navigation("Orders");
+                });
+
+            modelBuilder.Entity("Api.Domain.Entities.Order", b =>
+                {
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }

@@ -12,4 +12,7 @@ public class AppUser : IdentityUser<Guid>
     public string AddressPostal { get; set; } = default!;
 
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+
+    public ICollection<Order> ClientOrders { get; set; } = new List<Order>();
+    public ICollection<Order> ContractorOrders { get; set; } = new List<Order>();
 }

@@ -24,6 +24,8 @@ public class AppDbContext : IdentityDbContext<
     public DbSet<Cemetery> Cemeteries => Set<Cemetery>();
     public DbSet<Grave> Graves => Set<Grave>();
     public DbSet<Correction> Corrections => Set<Correction>();
+    public DbSet<Order> Orders => Set<Order>();
+    public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -35,5 +37,7 @@ public class AppDbContext : IdentityDbContext<
         modelBuilder.ConfigureCemetery();
         modelBuilder.ConfigureGrave();
         modelBuilder.ConfigureCorrection();
+        modelBuilder.ConfigureOrder();
+        modelBuilder.ConfigureOrderItem();
     }
 }

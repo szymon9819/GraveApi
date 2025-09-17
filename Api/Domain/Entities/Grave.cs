@@ -17,4 +17,5 @@ public class Grave
 
     public Cemetery Cemetery { get; set; } = default!;
     public ICollection<Correction> Corrections { get; } = new List<Correction>();
+    public ICollection<Order> Orders { get; } = new List<Order>();
 }
