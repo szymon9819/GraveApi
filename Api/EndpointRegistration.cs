@@ -12,6 +12,7 @@ using Api.Features.Graves.CreateGrave;
 using Api.Features.Graves.GetGrave;
 using Api.Features.Graves.GetGraves;
 using Api.Features.Orders.CreateOrder;
+using Api.Features.Orders.DeleteOrder;
 using Api.Features.Orders.GetOrder;
 using Api.Features.Orders.GetServices;
 
@@ -90,6 +91,7 @@ public static class EndpointRegistration
             .MapEndpoint<GetServices>();
 
         endpoints.MapClientGroup()
+            .MapEndpoint<DeleteOrder>()
             .MapEndpoint<CreateOrder>();
 
         endpoints.MapAuthGroup()
