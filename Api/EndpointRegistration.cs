@@ -11,6 +11,9 @@ using Api.Features.Client.UpdateClientProfile;
 using Api.Features.Graves.CreateGrave;
 using Api.Features.Graves.GetGrave;
 using Api.Features.Graves.GetGraves;
+using Api.Features.Orders.CreateOrder;
+using Api.Features.Orders.GetOrder;
+using Api.Features.Orders.GetServices;
 
 namespace Api;
 
@@ -27,6 +30,7 @@ public static class EndpointRegistration
 
         endpoints.MapCemeteryEndpoints();
         endpoints.MapGraveEndpoints();
+        endpoints.MapOrderEndpoints();
     }
 
     private static void MapAuthEndpoints(this IEndpointRouteBuilder app)
@@ -77,6 +81,21 @@ public static class EndpointRegistration
             .MapEndpoint<CreateGrave>();
     }
 
+    private static void MapOrderEndpoints(this IEndpointRouteBuilder app)
+    {
+        var endpoints = app.MapGroup("/orders")
+            .WithTags("Order");
+
+        endpoints.MapPublicGroup()
+            .MapEndpoint<GetServices>();
+
+        endpoints.MapClientGroup()
+            .MapEndpoint<CreateOrder>();
+
+        endpoints.MapAuthGroup()
+            .MapEndpoint<GetOrder>();
+    }
+
     private static RouteGroupBuilder MapAuthGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
@@ -97,8 +116,7 @@ public static class EndpointRegistration
 
     private static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
-        return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization();
+        return app.MapGroup(prefix ?? string.Empty);
     }
 
     private static IEndpointRouteBuilder MapEndpoint<TEndpoint>(this IEndpointRouteBuilder app)
