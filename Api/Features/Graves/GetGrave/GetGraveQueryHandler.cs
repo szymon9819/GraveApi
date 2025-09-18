@@ -1,3 +1,4 @@
+using Api.Application.Mappers;
 using Api.Common.CQRS;
 using Api.Features.Common;
 using Api.Infra;
@@ -24,14 +25,6 @@ public class GetGraveQueryHandler : IQueryHandler<GetGraveQuery, GraveDetailsDto
             return null;
         }
 
-        return new GraveDetailsDto(
-            Id: grave.Id,
-            CemeteryId: grave.CemeteryId,
-            Section: grave.Section,
-            Row: grave.Row,
-            PlotNumber: grave.PlotNumber,
-            PhotoUrl: grave.BestPhotoUrl,
-            Location: grave.Location
-        );
+        return GraveDetailsDtoMapper.MapFromGrave(grave);
     }
 }

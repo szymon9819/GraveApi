@@ -17,7 +17,10 @@ public static class OrderConfig
                 .IsRequired();
 
             e.Property(o => o.Note)
-                .HasMaxLength(2000);
+                .HasMaxLength(2048);
+
+            e.Property(o => o.BeforePhotoUrl).HasMaxLength(2048);
+            e.Property(o => o.AfterPhotoUrl).HasMaxLength(2048);
 
             e.HasOne(o => o.Client)
                 .WithMany(c => c.ClientOrders)
@@ -44,6 +47,7 @@ public static class OrderConfig
 
             e.HasIndex(o => o.ClientId);
             e.HasIndex(o => o.ContractorId);
+            e.HasIndex(o => o.ApprovalDeadlineUtc);
             e.HasIndex(o => o.GraveId);
             e.HasIndex(o => o.RequestedAtDateUtc);
 

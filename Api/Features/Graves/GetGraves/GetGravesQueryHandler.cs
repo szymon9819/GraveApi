@@ -1,3 +1,4 @@
+using Api.Application.Mappers;
 using Api.Common.Api.Extension;
 using Api.Common.CQRS;
 using Api.Features.Common;
@@ -20,15 +21,7 @@ public class GetGravesQueryHandler : IQueryHandler<GetGravesQuery, PagedList<Gra
         return await _appDbContext.Graves
             .AsNoTracking()
             .Where(g => g.CemeteryId == query.CemeteryId)
-            .Select(grave => new GraveDetailsDto(
-                    grave.Id,
-                    grave.CemeteryId,
-                    grave.Section,
-                    grave.Row,
-                    grave.PlotNumber,
-                    grave.Location,
-                    grave.BestPhotoUrl
-                )
-            ).ToPagedListAsync(query, cancellationToken);
+            .Select(grave => GraveDetailsDtoMapper.MapFromGrave(grave))
+            .ToPagedListAsync(query, cancellationToken);
     }
 }

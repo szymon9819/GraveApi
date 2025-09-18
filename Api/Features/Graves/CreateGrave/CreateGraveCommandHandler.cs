@@ -1,3 +1,4 @@
+using Api.Application.Mappers;
 using Api.Common.CQRS;
 using Api.Domain.ValueObjects;
 using Api.Features.Common;
@@ -35,14 +36,6 @@ public class CreateGraveCommandHandler : ICommandHandler<CreateGraveCommand, Gra
         await _dbContext.Graves.AddAsync(grave, cancellationToken);
         await _dbContext.SaveChangesAsync(cancellationToken);
 
-        return new GraveDetailsDto(
-            grave.Id,
-            grave.CemeteryId,
-            grave.Section,
-            grave.Row,
-            grave.PlotNumber,
-            grave.Location,
-            grave.BestPhotoUrl
-        );
+        return GraveDetailsDtoMapper.MapFromGrave(grave);
     }
 }
