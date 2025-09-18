@@ -21,6 +21,7 @@ public static class OrderItemConfig
             e.HasOne(orderItem => orderItem.Order)
                 .WithMany(order => order.Items)
                 .HasForeignKey(orderItem => orderItem.OrderId)
+                .OnDelete(DeleteBehavior.Cascade)
                 .IsRequired();
         });
     }
