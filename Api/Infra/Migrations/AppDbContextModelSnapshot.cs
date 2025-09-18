@@ -249,11 +249,22 @@ namespace Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("CemeteryId")
+                    b.Property<string>("AfterPhotoUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)");
+
+                    b.Property<DateTime?>("ApprovalDeadlineUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("BeforePhotoUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)");
+
+                    b.Property<Guid>("ClientId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("ClientId")
-                        .HasColumnType("uuid");
+                    b.Property<DateTime?>("CompletedUtc")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<Guid?>("ContractorId")
                         .HasColumnType("uuid");
@@ -261,14 +272,17 @@ namespace Api.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<Guid?>("GraveId")
+                    b.Property<Guid>("GraveId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("Note")
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)");
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)");
 
                     b.Property<DateTime>("RequestedAtDateUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("StartedUtc")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<byte>("Status")
@@ -279,7 +293,7 @@ namespace Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CemeteryId");
+                    b.HasIndex("ApprovalDeadlineUtc");
 
                     b.HasIndex("ClientId");
 
@@ -542,10 +556,6 @@ namespace Api.Migrations
 
             modelBuilder.Entity("Api.Domain.Entities.Order", b =>
                 {
-                    b.HasOne("Api.Domain.Entities.Cemetery", "Cemetery")
-                        .WithMany()
-                        .HasForeignKey("CemeteryId");
-
                     b.HasOne("Api.Domain.Entities.AppUser", "Client")
                         .WithMany("ClientOrders")
                         .HasForeignKey("ClientId")
@@ -560,8 +570,6 @@ namespace Api.Migrations
                         .WithMany("Orders")
                         .HasForeignKey("GraveId")
                         .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("Cemetery");
 
                     b.Navigation("Client");
 
