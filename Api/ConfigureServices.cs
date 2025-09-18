@@ -49,8 +49,12 @@ public static class ConfigureServices
 
     private static void AddDatabase(this WebApplicationBuilder builder)
     {
-        builder.Services.AddDbContext<AppDbContext>(opt =>
-            opt.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+        builder.Services.AddSingleton<SoftDeleteInterceptor>();
+
+        builder.Services.AddDbContext<AppDbContext>((serviceProvider, opt) =>
+            opt.UseNpgsql(builder.Configuration.GetConnectionString("Default"))
+                .AddInterceptors(serviceProvider.GetRequiredService<SoftDeleteInterceptor>())
+        );
 
         builder.Services.AddScoped<IAppDbContext, AppDbContext>();
     }

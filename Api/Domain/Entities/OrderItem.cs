@@ -1,8 +1,9 @@
+using Api.Common.Data;
 using Api.Domain.Enums;
 
 namespace Api.Domain.Entities;
 
-public class OrderItem
+public class OrderItem : IEntity
 {
     public Guid Id { get; set; }
 

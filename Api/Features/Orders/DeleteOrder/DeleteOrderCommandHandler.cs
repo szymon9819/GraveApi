@@ -1,4 +1,5 @@
 using Api.Common.CQRS;
+using Api.Domain.Enums;
 using Api.Infra;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,7 +18,12 @@ public class DeleteOrderCommandHandler : ICommandHandler<DeleteOrderCommand, boo
 
     public async Task<bool> Handle(DeleteOrderCommand command, CancellationToken cancellationToken)
     {
-        return await _dbContext.Orders.Where(o => o.Id == command.OrderId)
-            .ExecuteDeleteAsync(cancellationToken) > 0;
+        return await _dbContext.Orders
+            .Where(o => o.Id == command.OrderId && o.Status == OrderStatus.Pending)
+            .ExecuteUpdateAsync(s => s
+                    .SetProperty(o => o.IsDeleted, true)
+                    .SetProperty(o => o.DeletedOnUtc, DateTime.UtcNow),
+                cancellationToken
+            ) > 0;
     }
 }

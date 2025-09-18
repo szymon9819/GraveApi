@@ -1,8 +1,9 @@
+using Api.Common.Data;
 using Api.Domain.ValueObjects;
 
 namespace Api.Domain.Entities;
 
-public class Cemetery
+public class Cemetery : IEntity
 {
     public Guid Id { get; set; }
     public string Name { get; set; } = default!;

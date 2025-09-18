@@ -272,8 +272,14 @@ namespace Api.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("DeletedOnUtc")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<Guid>("GraveId")
                         .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Note")
                         .HasMaxLength(2048)
@@ -291,6 +297,9 @@ namespace Api.Migrations
                     b.Property<DateTime?>("UpdatedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ApprovalDeadlineUtc");
@@ -300,6 +309,8 @@ namespace Api.Migrations
                     b.HasIndex("ContractorId");
 
                     b.HasIndex("GraveId");
+
+                    b.HasIndex("IsDeleted");
 
                     b.HasIndex("RequestedAtDateUtc");
 
