@@ -3,6 +3,7 @@ using Api.Common.CQRS;
 using Api.Domain.Entities;
 using Api.Infra;
 using Api.Infra.Email;
+using Api.Infra.Interceptors;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
