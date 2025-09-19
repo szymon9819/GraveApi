@@ -8,7 +8,7 @@ namespace Api.Infra;
 
 public class AppDbContext : IdentityDbContext<
         AppUser,
-        AppRole,
+        IdentityRole<Guid>,
         Guid,
         IdentityUserClaim<Guid>,
         IdentityUserRole<Guid>,
@@ -32,7 +32,6 @@ public class AppDbContext : IdentityDbContext<
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.ConfigureAppUser();
-        modelBuilder.ConfigureAppRole();
 
         modelBuilder.ConfigureCemetery();
         modelBuilder.ConfigureGrave();

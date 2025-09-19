@@ -107,13 +107,13 @@ public static class EndpointRegistration
     private static RouteGroupBuilder MapAdminGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization(policy => policy.RequireRole(RoleCode.Admin.GetName()));
+            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Admin));
     }
 
     private static RouteGroupBuilder MapClientGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization(policy => policy.RequireRole(RoleCode.Client.GetName()));
+            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Client));
     }
 
     private static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)

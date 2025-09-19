@@ -49,7 +49,7 @@ public class CreateClientCommandHandler : ICommandHandler<CreateClientCommand, C
             throw new Exception(createdUser.Errors.First().Description);
         }
 
-        await _userManager.AddToRoleAsync(user, RoleCode.Client.GetName());
+        await _userManager.AddToRoleAsync(user, UserRoles.Client);
         await _registrationEmailService.SendEmailConfirmationAsync(user, cancellationToken);
 
         return ClientDetailsDtoMapper.MapFromAppUser(user);

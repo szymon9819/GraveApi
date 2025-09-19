@@ -24,13 +24,13 @@ public sealed class TestAuthHelper<TUser, TKey>
     public async Task<AppUser> CreateUserAsync(
         string email = "user@eaxmple.com",
         string password = "Password1!",
-        ISet<RoleCode>? roles = default,
+        ISet<string>? roleNames = default,
         CancellationToken ct = default)
     {
         using var scope = _services.CreateScope();
 
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
-        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
 
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
@@ -60,18 +60,18 @@ public sealed class TestAuthHelper<TUser, TKey>
                 create.Errors.Select(e => $"{e.Code}:{e.Description}")));
         }
 
-        roles ??= new HashSet<RoleCode>();
+        roleNames ??= new HashSet<string>();
 
-        foreach (var role in roles)
+        foreach (var roleName in roleNames)
         {
-            if (!await roleManager.RoleExistsAsync(role.GetName()))
+            if (!await roleManager.RoleExistsAsync(roleName))
             {
                 throw new InvalidOperationException();
             }
 
             var addRole = await userManager.AddToRoleAsync(
                 user,
-                role.GetName()
+                roleName
             );
 
             if (!addRole.Succeeded)
@@ -90,19 +90,19 @@ public sealed class TestAuthHelper<TUser, TKey>
         string email = "client@example.com",
         string password = "Password1!",
         CancellationToken ct = default)
-        => CreateUserAsync(email, password, new HashSet<RoleCode> { RoleCode.Client }, ct);
+        => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Client }, ct);
 
     public Task<AppUser> CreateContractorAsync(
         string email = "contractor@example.com",
         string password = "Pass123!",
         CancellationToken ct = default)
-        => CreateUserAsync(email, password, new HashSet<RoleCode> { RoleCode.Contractor, RoleCode.Client }, ct);
+        => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Contractor, UserRoles.Client }, ct);
 
     public Task<AppUser> CreateAdminAsync(
         string email = "admin@example.com",
         string password = "Password1!",
         CancellationToken ct = default)
-        => CreateUserAsync(email, password, new HashSet<RoleCode> { RoleCode.Admin }, ct);
+        => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Admin }, ct);
 
     public async Task<(string accessToken, string? refreshToken)> GetTokensAsync(AppUser user,
         CancellationToken ct = default)

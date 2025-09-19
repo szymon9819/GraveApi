@@ -1,5 +1,3 @@
-using Api.Common.Api.Extension;
-using Api.Domain.Entities;
 using Api.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 
@@ -10,30 +8,22 @@ public class RoleSeeder
     public static async Task SeedRolesAsync(IServiceProvider serviceProvider, CancellationToken ct = default)
     {
         using var scope = serviceProvider.CreateScope();
-        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
 
-        var roles = new[]
+        foreach (var roleName in UserRoles.GetRoles)
         {
-            RoleCode.Admin,
-            RoleCode.Contractor,
-            RoleCode.Client
-        };
-
-        foreach (var r in roles)
-        {
-            var existing = await roleManager.FindByNameAsync(r.GetName());
+            var existing = await roleManager.FindByNameAsync(roleName);
 
             if (existing is not null)
             {
                 continue;
             }
 
-            var role = new AppRole
+            var role = new IdentityRole<Guid>
             {
                 Id = Guid.NewGuid(),
-                Name = r.GetName(),
-                NormalizedName = r.GetName(),
-                Code = r
+                Name = roleName,
+                NormalizedName = roleName,
             };
 
             await roleManager.CreateAsync(role);
