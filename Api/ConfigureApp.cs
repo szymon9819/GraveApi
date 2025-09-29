@@ -31,6 +31,7 @@ public static class ConfigureApp
 
         app.UseCors("FrontendDev");
 
+        app.UseAuthentication();
         app.UseAuthorization();
         app.UseHttpsRedirection();
 

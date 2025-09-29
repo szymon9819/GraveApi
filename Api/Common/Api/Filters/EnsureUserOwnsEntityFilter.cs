@@ -28,7 +28,6 @@ public class EnsureUserOwnsEntityFilter<TRequest, TEntity> : IEndpointFilter
         var userId = context.HttpContext.User.GetUserId();
         var id = _entityIdSelector(request);
 
-
         var entity = await _dbContext
             .Set<TEntity>()
             .Where(x => x.Id == id)

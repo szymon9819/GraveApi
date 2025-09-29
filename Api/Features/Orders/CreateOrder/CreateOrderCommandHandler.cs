@@ -1,5 +1,5 @@
-using System.Security.Claims;
 using Api.Common;
+using Api.Common.Api.Extension;
 using Api.Common.CQRS;
 using Api.Domain.Entities;
 using Api.Features.Common;
@@ -23,12 +23,9 @@ public class CreateOrderCommandHandler : ICommandHandler<CreateOrderCommand, Ord
 
     public async Task<OrderDto> Handle(CreateOrderCommand command, CancellationToken cancellationToken)
     {
-        var userId = _httpContextAccessor.HttpContext!.User.FindFirstValue(ClaimTypes.NameIdentifier)!;
-
-        var customerId = Guid.Parse(userId);
+        var customerId = _httpContextAccessor.HttpContext!.User.GetUserId();
 
         var now = DateTime.UtcNow;
-
 
         var orderId = Guid.NewGuid();
         var order = new Order()
@@ -44,7 +41,7 @@ public class CreateOrderCommandHandler : ICommandHandler<CreateOrderCommand, Ord
                 {
                     Id = Guid.NewGuid(),
                     OrderId = orderId,
-                    ServiceCode = (Api.Domain.Enums.ServiceCode)i.ServiceCode,
+                    ServiceCode = i.ServiceCode,
                     Quantity = i.Quantity
                 })
                 .ToList()

@@ -24,10 +24,10 @@ public static class ConfigureServices
         builder.AddConfig();
         builder.AddSerilog();
 
-        builder.Services.AddAuthorization();
         builder.AddDatabase();
 
-        builder.AddIdentity();
+        builder.AddIdentityCore();
+        builder.AddJwtAuthentication();
         builder.AddCqrs();
         builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 
@@ -67,10 +67,8 @@ public static class ConfigureServices
         builder.Services.AddScoped<IAppDbContext, AppDbContext>();
     }
 
-    private static void AddIdentity(this WebApplicationBuilder builder)
+    private static void AddIdentityCore(this WebApplicationBuilder builder)
     {
-        builder.Services.AddScoped<IJwtProvider, JwtTokenProvider>();
-
         builder.Services
             .AddIdentityCore<User>(o =>
             {
@@ -81,32 +79,29 @@ public static class ConfigureServices
             .AddEntityFrameworkStores<AppDbContext>()
             .AddDefaultTokenProviders()
             .AddApiEndpoints();
+    }
 
-        builder.Services.AddAuthentication(options =>
+    private static void AddJwtAuthentication(this WebApplicationBuilder builder)
+    {
+        builder.Services.AddScoped<IJwtProvider, JwtTokenProvider>();
+
+        builder.Services
+            .AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
                 options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
             })
             .AddJwtBearer(jwtOptions =>
             {
+                jwtOptions.MapInboundClaims = false;
+                jwtOptions.TokenValidationParameters.RoleClaimType = ClaimTypes.Role;
                 jwtOptions.RequireHttpsMetadata = true;
                 jwtOptions.SaveToken = true;
-                jwtOptions.MapInboundClaims = false;
 
                 var key = builder.Configuration["Jwt:Key"]
                           ?? throw new InvalidOperationException("Jwt:Key not found in configuration");
 
-                jwtOptions.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = false,
-                    ValidateAudience = false,
-                    ValidateIssuerSigningKey = true,
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),
-                    ValidateLifetime = true,
-                    ClockSkew = TimeSpan.Zero,
-                    NameClaimType = JwtRegisteredClaimNames.Sub,
-                    RoleClaimType = ClaimTypes.Role
-                };
+                jwtOptions.TokenValidationParameters = JwtValidationParametersFactory.Create(configuration: builder.Configuration);
             });
 
         builder.Services.AddAuthorization();

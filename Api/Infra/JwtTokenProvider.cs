@@ -79,17 +79,7 @@ public sealed class JwtTokenProvider : IJwtProvider
 
     public async Task<string> GenerateTokenFromRefreshTokenAsync(string refreshToken)
     {
-        var parameters = new TokenValidationParameters
-        {
-            ValidateIssuer = false,
-            ValidateAudience = false,
-            ValidateIssuerSigningKey = true,
-            IssuerSigningKey = GetSecurityKey(),
-            ValidateLifetime = true,
-            ClockSkew = TimeSpan.FromMinutes(1),
-            NameClaimType = JwtRegisteredClaimNames.Sub,
-            RoleClaimType = ClaimTypes.Role
-        };
+        var parameters = JwtValidationParametersFactory.Create(_configuration);
 
         var principal = _tokenHandler.ValidateToken(refreshToken, parameters, out var validatedToken);
 
