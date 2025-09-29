@@ -50,10 +50,13 @@ public static class OrderConfig
             e.HasIndex(o => o.ApprovalDeadlineUtc);
             e.HasIndex(o => o.GraveId);
             e.HasIndex(o => o.RequestedAtDateUtc);
+            e.HasIndex(o => o.IsDeleted);
 
             e.HasIndex(o => new { o.ClientId, o.Status });
             e.HasIndex(o => new { o.ContractorId, o.Status });
             e.HasIndex(o => new { o.GraveId, o.Status });
+
+            e.HasQueryFilter(o => !o.IsDeleted);
         });
     }
 }

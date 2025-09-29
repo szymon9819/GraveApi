@@ -29,6 +29,9 @@ public static class ConfigureApp
         app.MapOpenApi();
         app.MapScalarApiReference();
 
+        app.UseCors("FrontendDev");
+
+        app.UseAuthentication();
         app.UseAuthorization();
         app.UseHttpsRedirection();
 

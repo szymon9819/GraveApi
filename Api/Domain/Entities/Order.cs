@@ -1,11 +1,18 @@
+using Api.Common.Data;
 using Api.Domain.Enums;
 
 namespace Api.Domain.Entities;
 
-public class Order
+public class Order : IEntity, IOwnedEntity, ISoftDeletable
 {
     public Guid Id { get; set; }
     public Guid ClientId { get; set; }
+    public Guid UserId
+    {
+        get => ClientId;
+        set => ClientId = value;
+    }
+
     public Guid? ContractorId { get; set; }
     public Guid GraveId { get; set; }
 
@@ -24,10 +31,13 @@ public class Order
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAtUtc { get; set; }
 
-    public AppUser? Client { get; set; }
-    public AppUser? Contractor { get; set; }
+    public User? Client { get; set; }
+    public User? Contractor { get; set; }
     public Grave? Grave { get; set; }
     public ICollection<OrderItem> Items { get; set; } = new List<OrderItem>();
+
+    public DateTime? DeletedOnUtc { get; set; }
+    public bool IsDeleted { get; set; }
 
     public void Start(Guid contractorId, DateTime nowUtc)
     {

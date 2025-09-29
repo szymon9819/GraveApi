@@ -9,7 +9,7 @@ public static class AppUserConfig
     {
         builder.HasDefaultSchema("identity");
 
-        builder.Entity<AppUser>(e =>
+        builder.Entity<User>(e =>
         {
             e.Property(x => x.FirstName).HasMaxLength(100);
             e.Property(x => x.LastName).HasMaxLength(100);
@@ -17,6 +17,9 @@ public static class AppUserConfig
             e.Property(x => x.AddressCity).HasMaxLength(120);
             e.Property(x => x.AddressPostal).HasMaxLength(20);
             e.Property(x => x.CreatedAtUtc).HasColumnType("timestamp with time zone");
+
+            e.HasIndex(u => u.NormalizedUserName)
+                .IsUnique(false);
         });
     }
 }

@@ -1,8 +1,9 @@
+using Api.Common.Data;
 using Api.Domain.Enums;
 
 namespace Api.Domain.Entities;
 
-public class Correction
+public class Correction : IEntity
 {
     public Guid Id { get; set; }
     public Guid GraveId { get; set; }

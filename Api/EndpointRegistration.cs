@@ -1,7 +1,8 @@
 using Api.Common.Api;
-using Api.Common.Api.Extension;
 using Api.Domain.Entities;
 using Api.Domain.Enums;
+using Api.Features.Auth.Login;
+using Api.Features.Auth.RefreshToken;
 using Api.Features.Auth.RegisterClient;
 using Api.Features.Cemeteries.CreateCemetery;
 using Api.Features.Cemeteries.DeleteCemetery;
@@ -39,9 +40,11 @@ public static class EndpointRegistration
         var endpoints = app.MapGroup("/auth")
             .WithTags("Auth");
 
-        endpoints.MapIdentityApi<AppUser>();
+        endpoints.MapIdentityApi<User>();
 
-        endpoints.MapEndpoint<CreateClient>();
+        endpoints.MapEndpoint<RegisterClient>()
+            .MapEndpoint<Login>()
+            .MapEndpoint<RefreshToken>();
     }
 
     private static void MapProfileEndpoints(this IEndpointRouteBuilder app)
@@ -107,13 +110,13 @@ public static class EndpointRegistration
     private static RouteGroupBuilder MapAdminGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization(policy => policy.RequireRole(RoleCode.Admin.GetName()));
+            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Admin));
     }
 
     private static RouteGroupBuilder MapClientGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization(policy => policy.RequireRole(RoleCode.Client.GetName()));
+            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Client));
     }
 
     private static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)

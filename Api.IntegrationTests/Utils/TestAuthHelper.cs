@@ -1,10 +1,7 @@
-using System.Text.Json;
-using Api.Common.Api.Extension;
+using Api.Application.Auth;
 using Api.Domain.Entities;
 using Api.Domain.Enums;
 using Api.Infra;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -21,16 +18,16 @@ public sealed class TestAuthHelper<TUser, TKey>
         _services = services;
     }
 
-    public async Task<AppUser> CreateUserAsync(
+    public async Task<User> CreateUserAsync(
         string email = "user@eaxmple.com",
         string password = "Password1!",
-        ISet<RoleCode>? roles = default,
+        ISet<string>? roleNames = default,
         CancellationToken ct = default)
     {
         using var scope = _services.CreateScope();
 
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
-        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
 
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
@@ -41,7 +38,7 @@ public sealed class TestAuthHelper<TUser, TKey>
             return existing;
         }
 
-        var user = new AppUser
+        var user = new User
         {
             UserName = email,
             Email = email,
@@ -60,18 +57,18 @@ public sealed class TestAuthHelper<TUser, TKey>
                 create.Errors.Select(e => $"{e.Code}:{e.Description}")));
         }
 
-        roles ??= new HashSet<RoleCode>();
+        roleNames ??= new HashSet<string>();
 
-        foreach (var role in roles)
+        foreach (var roleName in roleNames)
         {
-            if (!await roleManager.RoleExistsAsync(role.GetName()))
+            if (!await roleManager.RoleExistsAsync(roleName))
             {
                 throw new InvalidOperationException();
             }
 
             var addRole = await userManager.AddToRoleAsync(
                 user,
-                role.GetName()
+                roleName
             );
 
             if (!addRole.Succeeded)
@@ -86,44 +83,32 @@ public sealed class TestAuthHelper<TUser, TKey>
         return user;
     }
 
-    public Task<AppUser> CreateClientAsync(
+    public Task<User> CreateClientAsync(
         string email = "client@example.com",
         string password = "Password1!",
         CancellationToken ct = default)
-        => CreateUserAsync(email, password, new HashSet<RoleCode> { RoleCode.Client }, ct);
+        => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Client }, ct);
 
-    public Task<AppUser> CreateContractorAsync(
+    public Task<User> CreateContractorAsync(
         string email = "contractor@example.com",
         string password = "Pass123!",
         CancellationToken ct = default)
-        => CreateUserAsync(email, password, new HashSet<RoleCode> { RoleCode.Contractor, RoleCode.Client }, ct);
+        => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Contractor, UserRoles.Client }, ct);
 
-    public Task<AppUser> CreateAdminAsync(
+    public Task<User> CreateAdminAsync(
         string email = "admin@example.com",
         string password = "Password1!",
         CancellationToken ct = default)
-        => CreateUserAsync(email, password, new HashSet<RoleCode> { RoleCode.Admin }, ct);
+        => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Admin }, ct);
 
-    public async Task<(string accessToken, string? refreshToken)> GetTokensAsync(AppUser user,
-        CancellationToken ct = default)
+    public async Task<(string accessToken, string refreshToken)> GetTokensAsync(User user)
     {
         using var scope = _services.CreateScope();
-        var signIn = scope.ServiceProvider.GetRequiredService<SignInManager<AppUser>>();
-        var principal = await signIn.CreateUserPrincipalAsync(user);
+        var jwt = scope.ServiceProvider.GetRequiredService<IJwtProvider>();
 
-        var http = new DefaultHttpContext
-        {
-            RequestServices = scope.ServiceProvider,
-            Response = { Body = new MemoryStream() }
-        };
+        var access = await jwt.GenerateTokenAsync(user);
+        var refresh = jwt.GenerateRefreshToken(user);
 
-        await http.SignInAsync(IdentityConstants.BearerScheme, principal);
-        http.Response.Body.Position = 0;
-
-        using var doc = await JsonDocument.ParseAsync(http.Response.Body, cancellationToken: ct);
-        var root = doc.RootElement;
-        var access = root.GetProperty("accessToken").GetString()!;
-        var refresh = root.TryGetProperty("refreshToken", out var r) ? r.GetString() : null;
         return (access, refresh);
     }
 }

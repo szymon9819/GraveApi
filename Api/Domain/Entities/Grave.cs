@@ -1,9 +1,10 @@
+using Api.Common.Data;
 using Api.Domain.Enums;
 using Api.Domain.ValueObjects;
 
 namespace Api.Domain.Entities;
 
-public class Grave
+public class Grave : IEntity
 {
     public Guid Id { get; set; }
     public Guid CemeteryId { get; set; }

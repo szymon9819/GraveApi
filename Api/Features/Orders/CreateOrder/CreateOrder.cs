@@ -10,7 +10,7 @@ public class CreateOrder : IEndpoint
 {
     public static void Map(IEndpointRouteBuilder app)
     {
-        app.MapPost("/orders", Handle)
+        app.MapPost("/", Handle)
         .WithSummary("Create a new order")
         .WithRequestValidation<CreateOrderCommandValidator>();
     }
