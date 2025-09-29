@@ -39,6 +39,7 @@ public class IntegrationTestWebAppFactory
                 options.UseNpgsql(_dbContainer.GetConnectionString()));
 
             services.AddScoped<TestAuthHelper<User, Guid>>();
+            services.AddScoped<TestDataHelper>();
         });
     }
 
