@@ -2,6 +2,7 @@ using Api.Common.Api;
 using Api.Domain.Entities;
 using Api.Domain.Enums;
 using Api.Features.Auth.Login;
+using Api.Features.Auth.RefreshToken;
 using Api.Features.Auth.RegisterClient;
 using Api.Features.Cemeteries.CreateCemetery;
 using Api.Features.Cemeteries.DeleteCemetery;
@@ -41,8 +42,9 @@ public static class EndpointRegistration
 
         endpoints.MapIdentityApi<User>();
 
-        endpoints.MapEndpoint<CreateClient>()
-            .MapEndpoint<Login>();
+        endpoints.MapEndpoint<RegisterClient>()
+            .MapEndpoint<Login>()
+            .MapEndpoint<RefreshToken>();
     }
 
     private static void MapProfileEndpoints(this IEndpointRouteBuilder app)

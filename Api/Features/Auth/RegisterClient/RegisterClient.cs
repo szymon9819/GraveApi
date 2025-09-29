@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Auth.RegisterClient;
 
-public class CreateClient : IEndpoint
+public class RegisterClient : IEndpoint
 {
     public static void Map(IEndpointRouteBuilder app)
     {
