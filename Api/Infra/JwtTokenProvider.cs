@@ -45,10 +45,6 @@ public sealed class JwtTokenProvider : IJwtProvider
             throw new InvalidOperationException("Jwt:ExpireMinutes is not a valid positive integer");
 
         var token = new JwtSecurityToken(
-            issuer: _configuration["Jwt:Issuer"] ??
-                    throw new InvalidOperationException("Jwt:Issuer not found in configuration"),
-            audience: _configuration["Jwt:Audience"] ??
-                      throw new InvalidOperationException("Jwt:Audience not found in configuration"),
             claims: claims,
             notBefore: DateTime.UtcNow,
             expires: DateTime.UtcNow.AddMinutes(minutes),
@@ -71,14 +67,7 @@ public sealed class JwtTokenProvider : IJwtProvider
             new Claim(TokenTypeClaim, JwtTokenType.Refresh.ToString().ToLowerInvariant())
         };
 
-        var issuer = _configuration["Jwt:Issuer"] ??
-                     throw new InvalidOperationException("Jwt:Issuer not found in configuration");
-        var audience = _configuration["Jwt:RefreshAudience"] ?? _configuration["Jwt:Audience"] ??
-            throw new InvalidOperationException("Jwt:Audience not found in configuration");
-
         var token = new JwtSecurityToken(
-            issuer: issuer,
-            audience: audience,
             claims: claims,
             notBefore: DateTime.UtcNow,
             expires: DateTime.UtcNow.AddDays(refreshExpireDays),
@@ -90,17 +79,10 @@ public sealed class JwtTokenProvider : IJwtProvider
 
     public async Task<string> GenerateTokenFromRefreshTokenAsync(string refreshToken)
     {
-        var issuer = _configuration["Jwt:Issuer"] ??
-                     throw new InvalidOperationException("Jwt:Issuer not found in configuration");
-        var audience = _configuration["Jwt:RefreshAudience"] ?? _configuration["Jwt:Audience"] ??
-            throw new InvalidOperationException("Jwt:Audience not found in configuration");
-
         var parameters = new TokenValidationParameters
         {
-            ValidateIssuer = true,
-            ValidIssuer = issuer,
-            ValidateAudience = true,
-            ValidAudience = audience,
+            ValidateIssuer = false,
+            ValidateAudience = false,
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = GetSecurityKey(),
             ValidateLifetime = true,
