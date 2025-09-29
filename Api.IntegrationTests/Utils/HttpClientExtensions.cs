@@ -11,7 +11,7 @@ public static class HttpClientExtensions
         TestAuthHelper<User, Guid> authHelper,
         CancellationToken ct = default)
     {
-        var (accessToken, refreshToken) = await authHelper.GetTokensAsync(user, ct);
+        var (accessToken, refreshToken) = await authHelper.GetTokensAsync(user);
 
         client.DefaultRequestHeaders.Authorization = null;
 

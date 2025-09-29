@@ -93,30 +93,13 @@ public static class ConfigureServices
                 jwtOptions.SaveToken = true;
                 jwtOptions.MapInboundClaims = false;
 
-                var validIssuers = builder.Configuration.GetSection("Jwt:Issuer").Get<string[]>()
-                                   ?? new[]
-                                   {
-                                       builder.Configuration["Jwt:Issuer"] ??
-                                       throw new InvalidOperationException("Jwt:Issuer not found in configuration")
-                                   };
-
-                var validAudiences = builder.Configuration.GetSection("Jwt:Audience").Get<string[]>()
-                                     ?? new[]
-                                     {
-                                         builder.Configuration["Jwt:Audience"] ??
-                                         throw new InvalidOperationException(
-                                             "Jwt:Audience not found in configuration")
-                                     };
-
                 var key = builder.Configuration["Jwt:Key"]
                           ?? throw new InvalidOperationException("Jwt:Key not found in configuration");
 
                 jwtOptions.TokenValidationParameters = new TokenValidationParameters
                 {
-                    ValidateIssuer = true,
-                    ValidIssuers = validIssuers,
-                    ValidateAudience = true,
-                    ValidAudiences = validAudiences,
+                    ValidateIssuer = false,
+                    ValidateAudience = false,
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),
                     ValidateLifetime = true,

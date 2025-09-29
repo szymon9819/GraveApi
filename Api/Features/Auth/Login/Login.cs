@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Api.Features.Auth.Login;
 
-public class Login: IEndpoint
+public class Login : IEndpoint
 {
     public static void Map(IEndpointRouteBuilder app)
     {

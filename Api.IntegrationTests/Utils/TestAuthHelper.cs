@@ -1,10 +1,7 @@
-using System.Text.Json;
-using Api.Common.Api.Extension;
+using Api.Application.Auth;
 using Api.Domain.Entities;
 using Api.Domain.Enums;
 using Api.Infra;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -104,26 +101,14 @@ public sealed class TestAuthHelper<TUser, TKey>
         CancellationToken ct = default)
         => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Admin }, ct);
 
-    public async Task<(string accessToken, string? refreshToken)> GetTokensAsync(User user,
-        CancellationToken ct = default)
+    public async Task<(string accessToken, string refreshToken)> GetTokensAsync(User user)
     {
         using var scope = _services.CreateScope();
-        var signIn = scope.ServiceProvider.GetRequiredService<SignInManager<User>>();
-        var principal = await signIn.CreateUserPrincipalAsync(user);
+        var jwt = scope.ServiceProvider.GetRequiredService<IJwtProvider>();
 
-        var http = new DefaultHttpContext
-        {
-            RequestServices = scope.ServiceProvider,
-            Response = { Body = new MemoryStream() }
-        };
+        var access = await jwt.GenerateTokenAsync(user);
+        var refresh = jwt.GenerateRefreshToken(user);
 
-        await http.SignInAsync(IdentityConstants.BearerScheme, principal);
-        http.Response.Body.Position = 0;
-
-        using var doc = await JsonDocument.ParseAsync(http.Response.Body, cancellationToken: ct);
-        var root = doc.RootElement;
-        var access = root.GetProperty("accessToken").GetString()!;
-        var refresh = root.TryGetProperty("refreshToken", out var r) ? r.GetString() : null;
         return (access, refresh);
     }
 }
