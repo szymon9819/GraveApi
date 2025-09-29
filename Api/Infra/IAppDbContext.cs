@@ -6,7 +6,7 @@ namespace Api.Infra;
 
 public interface IAppDbContext
 {
-    public DbSet<AppUser> Users { get; }
+    public DbSet<User> Users { get; }
     public DbSet<IdentityRole<Guid>> Roles { get; }
     public DbSet<Cemetery> Cemeteries { get; }
     public DbSet<Grave> Graves { get; }

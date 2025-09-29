@@ -21,7 +21,7 @@ public sealed class TestAuthHelper<TUser, TKey>
         _services = services;
     }
 
-    public async Task<AppUser> CreateUserAsync(
+    public async Task<User> CreateUserAsync(
         string email = "user@eaxmple.com",
         string password = "Password1!",
         ISet<string>? roleNames = default,
@@ -29,7 +29,7 @@ public sealed class TestAuthHelper<TUser, TKey>
     {
         using var scope = _services.CreateScope();
 
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
         var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
 
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -41,7 +41,7 @@ public sealed class TestAuthHelper<TUser, TKey>
             return existing;
         }
 
-        var user = new AppUser
+        var user = new User
         {
             UserName = email,
             Email = email,
@@ -86,29 +86,29 @@ public sealed class TestAuthHelper<TUser, TKey>
         return user;
     }
 
-    public Task<AppUser> CreateClientAsync(
+    public Task<User> CreateClientAsync(
         string email = "client@example.com",
         string password = "Password1!",
         CancellationToken ct = default)
         => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Client }, ct);
 
-    public Task<AppUser> CreateContractorAsync(
+    public Task<User> CreateContractorAsync(
         string email = "contractor@example.com",
         string password = "Pass123!",
         CancellationToken ct = default)
         => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Contractor, UserRoles.Client }, ct);
 
-    public Task<AppUser> CreateAdminAsync(
+    public Task<User> CreateAdminAsync(
         string email = "admin@example.com",
         string password = "Password1!",
         CancellationToken ct = default)
         => CreateUserAsync(email, password, new HashSet<string> { UserRoles.Admin }, ct);
 
-    public async Task<(string accessToken, string? refreshToken)> GetTokensAsync(AppUser user,
+    public async Task<(string accessToken, string? refreshToken)> GetTokensAsync(User user,
         CancellationToken ct = default)
     {
         using var scope = _services.CreateScope();
-        var signIn = scope.ServiceProvider.GetRequiredService<SignInManager<AppUser>>();
+        var signIn = scope.ServiceProvider.GetRequiredService<SignInManager<User>>();
         var principal = await signIn.CreateUserPrincipalAsync(user);
 
         var http = new DefaultHttpContext

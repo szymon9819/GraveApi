@@ -9,11 +9,11 @@ namespace Api.Features.Client.UpdateClientProfile;
 
 public class UpdateClientProfileCommandHandler : ICommandHandler<UpdateClientProfileCommand, ClientDetailsDto>
 {
-    private readonly UserManager<AppUser> _userManager;
+    private readonly UserManager<User> _userManager;
     private readonly IAppDbContext _dbContext;
 
     public UpdateClientProfileCommandHandler(
-        UserManager<AppUser> userManager,
+        UserManager<User> userManager,
         IAppDbContext dbContext)
     {
         _userManager = userManager;

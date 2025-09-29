@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Api.Infra.Email;
 
-public sealed class SmtpEmailSender : IEmailSender<AppUser>
+public sealed class SmtpEmailSender : IEmailSender<User>
 {
     private readonly IEmailDispatcher _emailDispatcher;
 
@@ -14,7 +14,7 @@ public sealed class SmtpEmailSender : IEmailSender<AppUser>
     }
 
     // todo add engine for templates and convert it to templates
-    public async Task SendConfirmationLinkAsync(AppUser user, string email, string confirmationLink)
+    public async Task SendConfirmationLinkAsync(User user, string email, string confirmationLink)
     {
         var subject = "Confirm your email";
         var html = $"""
@@ -25,7 +25,7 @@ public sealed class SmtpEmailSender : IEmailSender<AppUser>
         await _emailDispatcher.SendAsync(email, subject, html);
     }
 
-    public async Task SendPasswordResetLinkAsync(AppUser user, string email, string resetLink)
+    public async Task SendPasswordResetLinkAsync(User user, string email, string resetLink)
     {
         var subject = "Reset your password";
         var html = $"""
@@ -36,7 +36,7 @@ public sealed class SmtpEmailSender : IEmailSender<AppUser>
         await _emailDispatcher.SendAsync(email, subject, html);
     }
 
-    public async Task SendPasswordResetCodeAsync(AppUser user, string email, string resetCode)
+    public async Task SendPasswordResetCodeAsync(User user, string email, string resetCode)
     {
         var subject = "Password reset code";
         var html = $"""

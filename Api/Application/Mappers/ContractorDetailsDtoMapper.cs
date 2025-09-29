@@ -5,15 +5,15 @@ namespace Api.Application.Mappers;
 
 public static class ContractorDetailsDtoMapper
 {
-    public static ContractorDetailsDto MapFromAppUser(AppUser appUser)
+    public static ContractorDetailsDto MapFromAppUser(User user)
     {
         return new ContractorDetailsDto(
-            appUser.Id,
-            appUser.FirstName!,
-            appUser.LastName!,
-            appUser.AddressStreet!,
-            appUser.AddressCity!,
-            appUser.AddressPostal!
+            user.Id,
+            user.FirstName!,
+            user.LastName!,
+            user.AddressStreet!,
+            user.AddressCity!,
+            user.AddressPostal!
         );
     }
 }

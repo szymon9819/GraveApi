@@ -7,8 +7,8 @@ public static class HttpClientExtensions
 {
     public static async Task<HttpClient> ActingAsLoggedUserAsync(
         this HttpClient client,
-        AppUser user,
-        TestAuthHelper<AppUser, Guid> authHelper,
+        User user,
+        TestAuthHelper<User, Guid> authHelper,
         CancellationToken ct = default)
     {
         var (accessToken, refreshToken) = await authHelper.GetTokensAsync(user, ct);

@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Api.Infra;
 
 public class AppDbContext : IdentityDbContext<
-        AppUser,
+        User,
         IdentityRole<Guid>,
         Guid,
         IdentityUserClaim<Guid>,

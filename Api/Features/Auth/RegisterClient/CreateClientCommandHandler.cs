@@ -1,6 +1,5 @@
 using Api.Application.Mappers;
 using Api.Application.Registration;
-using Api.Common.Api.Extension;
 using Api.Common.CQRS;
 using Api.Domain.Entities;
 using Api.Domain.Enums;
@@ -12,11 +11,11 @@ namespace Api.Features.Auth.RegisterClient;
 
 public class CreateClientCommandHandler : ICommandHandler<CreateClientCommand, ClientDetailsDto>
 {
-    private readonly UserManager<AppUser> _userManager;
+    private readonly UserManager<User> _userManager;
     private readonly IRegistrationEmailService _registrationEmailService;
 
     public CreateClientCommandHandler(
-        UserManager<AppUser> userManager,
+        UserManager<User> userManager,
         IRegistrationEmailService registrationEmailService
     )
     {
@@ -31,7 +30,7 @@ public class CreateClientCommandHandler : ICommandHandler<CreateClientCommand, C
             throw new EmailAlreadyExistsException();
         }
 
-        AppUser user = new AppUser
+        User user = new User
         {
             Email = command.Email,
             FirstName = command.FirstName,

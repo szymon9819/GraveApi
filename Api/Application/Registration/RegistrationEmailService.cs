@@ -8,13 +8,13 @@ namespace Api.Application.Registration;
 
 public class RegistrationEmailService : IRegistrationEmailService
 {
-    private readonly UserManager<AppUser> _userManager;
-    private readonly IEmailSender<AppUser> _emailSender;
+    private readonly UserManager<User> _userManager;
+    private readonly IEmailSender<User> _emailSender;
     private readonly IHttpContextAccessor _httpContextAccessor;
 
     public RegistrationEmailService(
-        UserManager<AppUser> userManager,
-        IEmailSender<AppUser> emailSender,
+        UserManager<User> userManager,
+        IEmailSender<User> emailSender,
         IHttpContextAccessor httpContextAccessor)
     {
         _userManager = userManager;
@@ -22,7 +22,7 @@ public class RegistrationEmailService : IRegistrationEmailService
         _httpContextAccessor = httpContextAccessor;
     }
 
-    public async Task SendEmailConfirmationAsync(AppUser user, CancellationToken cancellationToken)
+    public async Task SendEmailConfirmationAsync(User user, CancellationToken cancellationToken)
     {
         var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
         var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));

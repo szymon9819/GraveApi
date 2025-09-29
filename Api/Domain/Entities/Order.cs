@@ -31,8 +31,8 @@ public class Order : IEntity, IOwnedEntity, ISoftDeletable
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAtUtc { get; set; }
 
-    public AppUser? Client { get; set; }
-    public AppUser? Contractor { get; set; }
+    public User? Client { get; set; }
+    public User? Contractor { get; set; }
     public Grave? Grave { get; set; }
     public ICollection<OrderItem> Items { get; set; } = new List<OrderItem>();
 
