@@ -11,6 +11,7 @@ public class DeleteOrder : IEndpoint
     public static void Map(IEndpointRouteBuilder app)
     {
         app.MapDelete("{orderId:guid}", Handle)
+            .WithName(nameof(DeleteOrder))
             .WithSummary("Deletes an order by its ID")
             .WithEnsureUserOwnsEntity<Order, Guid>(orderId => orderId);
     }

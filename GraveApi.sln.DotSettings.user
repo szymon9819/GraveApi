@@ -49,6 +49,8 @@
     &lt;TestId&gt;xUnit::90F31C3C-6317-44EE-BA5C-3C38D8066330::net9.0::Api.IntegrationTests.Orders.DeleteOrderTests.Delete_DeleteOrder_Returns403IfUserDoesNotOwnOrder&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::90F31C3C-6317-44EE-BA5C-3C38D8066330::net9.0::Api.IntegrationTests.Orders.DeleteOrderTests.Delete_DeleteOrder_Returns404IfOrderDoesNotExists&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::90F31C3C-6317-44EE-BA5C-3C38D8066330::net9.0::Api.IntegrationTests.Orders.DeleteOrderTests.Delete_DeleteOrder_SetsSoftDeleteFlag&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::90F31C3C-6317-44EE-BA5C-3C38D8066330::net9.0::Api.IntegrationTests.Orders.CreateOrderTest&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::90F31C3C-6317-44EE-BA5C-3C38D8066330::net9.0::Api.IntegrationTests.Orders.GetOrderTests&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 	

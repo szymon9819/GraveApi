@@ -1,6 +1,8 @@
 using System.Net;
+using Api.Features.Orders.DeleteOrder;
 using Api.IntegrationTests.Utils;
 using FluentAssertions;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.IntegrationTests.Orders;
@@ -29,7 +31,9 @@ public class DeleteOrderTests : BaseIntegrationTest
 
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
-        var response = await _client.DeleteAsync($"/api/orders/{order.Id}");
+        var response = await _client.DeleteAsync(
+            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new { orderId = order.Id })
+            );
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
 
         var deletedOrder = await DbContext.Orders
@@ -55,7 +59,9 @@ public class DeleteOrderTests : BaseIntegrationTest
 
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
-        var response = await _client.DeleteAsync($"/api/orders/{order.Id}");
+        var response = await _client.DeleteAsync(
+            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new { orderId = order.Id })
+        );
 
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
     }
@@ -76,7 +82,9 @@ public class DeleteOrderTests : BaseIntegrationTest
 
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
-        var response = await _client.DeleteAsync($"/api/orders/{order.Id}");
+        var response = await _client.DeleteAsync(
+            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new { orderId = order.Id })
+        );
 
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
     }
@@ -88,7 +96,9 @@ public class DeleteOrderTests : BaseIntegrationTest
 
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
-        var response = await _client.DeleteAsync($"/api/orders/{Guid.NewGuid()}");
+        var response = await _client.DeleteAsync(
+            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new { orderId = Guid.NewGuid() })
+        );
 
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
     }
