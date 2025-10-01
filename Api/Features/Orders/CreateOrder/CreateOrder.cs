@@ -25,7 +25,7 @@ public class CreateOrder : IEndpoint
     {
         OrderDto result = await commandHandler.Handle(command, cancellationToken);
 
-        var orderDetailsUrl = linkGenerator.GetPathByName(nameof(GetOrder), values: new {orderId = result.Id});
+        var orderDetailsUrl = linkGenerator.GetPathByName(nameof(GetOrder), values: new { orderId = result.Id });
 
         return TypedResults.Created(orderDetailsUrl, result);
     }

@@ -32,7 +32,7 @@ public class DeleteOrderTests : BaseIntegrationTest
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
         var response = await _client.DeleteAsync(
-            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new {orderId = order.Id })
+            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new { orderId = order.Id })
             );
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
 
@@ -60,7 +60,7 @@ public class DeleteOrderTests : BaseIntegrationTest
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
         var response = await _client.DeleteAsync(
-            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new {orderId = order.Id })
+            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new { orderId = order.Id })
         );
 
         response.StatusCode.Should().Be(HttpStatusCode.NoContent);
@@ -83,7 +83,7 @@ public class DeleteOrderTests : BaseIntegrationTest
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
         var response = await _client.DeleteAsync(
-            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new {orderId = order.Id })
+            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new { orderId = order.Id })
         );
 
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
@@ -97,7 +97,7 @@ public class DeleteOrderTests : BaseIntegrationTest
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
         var response = await _client.DeleteAsync(
-            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new {orderId = Guid.NewGuid() })
+            LinkGenerator.GetPathByName(nameof(DeleteOrder), values: new { orderId = Guid.NewGuid() })
         );
 
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);

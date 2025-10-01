@@ -9,7 +9,7 @@ using OrderItemDto = Api.Features.Orders.CreateOrder.OrderItemDto;
 
 namespace Api.IntegrationTests.Orders;
 
-public class CreateOrderTests: BaseIntegrationTest
+public class CreateOrderTests : BaseIntegrationTest
 {
     private readonly HttpClient _client;
 
@@ -27,7 +27,7 @@ public class CreateOrderTests: BaseIntegrationTest
 
         var response = await _client.PostAsJsonAsync(
             LinkGenerator.GetPathByName(nameof(CreateOrder)),
-            new {}
+            new { }
         );
 
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
@@ -38,7 +38,7 @@ public class CreateOrderTests: BaseIntegrationTest
     {
         var response = await _client.PostAsJsonAsync(
             LinkGenerator.GetPathByName(nameof(CreateOrder)),
-            new {}
+            new { }
         );
 
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
@@ -51,14 +51,14 @@ public class CreateOrderTests: BaseIntegrationTest
         var cemetery = await DataHelper.CreateCemeteryAsync();
         var grave = await DataHelper.CreateGraveAsync(cemeteryId: cemetery.Id);
 
-        var orderItems = new []
+        var orderItems = new[]
         {
             new OrderItemDto(Quantity:1, ServiceCode.CleanBasic)
         };
 
         var order = new CreateOrderCommand(
             ClientId: client.Id,
-            GraveId : grave.Id,
+            GraveId: grave.Id,
             RequestedAtDateUtc: DateTime.UtcNow.AddDays(1),
             Note: null,
             Items: orderItems
