@@ -9,11 +9,12 @@ public static class ClientDetailsDtoMapper
     {
         return new ClientDetailsDto(
             user.Id,
-            user.FirstName!,
-            user.LastName!,
-            user.AddressStreet!,
-            user.AddressCity!,
-            user.AddressPostal!
+            user.Email!,
+            user.FirstName,
+            user.LastName,
+            user.AddressStreet,
+            user.AddressCity,
+            user.AddressPostal
         );
     }
 }

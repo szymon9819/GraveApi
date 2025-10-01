@@ -8,6 +8,7 @@ using Api.Features.Cemeteries.CreateCemetery;
 using Api.Features.Cemeteries.DeleteCemetery;
 using Api.Features.Cemeteries.GetCemeteries;
 using Api.Features.Cemeteries.GetCemetery;
+using Api.Features.Client.GetClientProfile;
 using Api.Features.Client.UpdateClientProfile;
 using Api.Features.Graves.CreateGrave;
 using Api.Features.Graves.GetGrave;
@@ -52,7 +53,8 @@ public static class EndpointRegistration
         var endpoints = app.MapClientGroup("/profile")
             .WithTags("Profile");
 
-        endpoints.MapEndpoint<UpdateClientProfile>();
+        endpoints.MapEndpoint<GetClientProfile>()
+            .MapEndpoint<UpdateClientProfile>();
     }
 
     private static void MapCemeteryEndpoints(this IEndpointRouteBuilder app)
