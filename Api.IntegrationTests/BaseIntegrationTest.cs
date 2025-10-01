@@ -3,6 +3,7 @@ using Api.Domain.Entities;
 using Api.Infra;
 using Api.IntegrationTests.Utils;
 using MediatR;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Api.IntegrationTests;
@@ -13,6 +14,7 @@ public abstract class BaseIntegrationTest
     private readonly IntegrationTestWebAppFactory _factory;
     private readonly IServiceScope _scope;
     protected readonly AppDbContext DbContext;
+    protected readonly LinkGenerator LinkGenerator;
     protected readonly TestAuthHelper<User, Guid> AuthHelper;
     protected readonly TestDataHelper DataHelper;
 
@@ -22,6 +24,7 @@ public abstract class BaseIntegrationTest
         _scope = factory.Services.CreateScope();
 
         DbContext = _scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        LinkGenerator = _scope.ServiceProvider.GetRequiredService<LinkGenerator>();
         AuthHelper = _scope.ServiceProvider.GetRequiredService<TestAuthHelper<User, Guid>>();
         DataHelper = _scope.ServiceProvider.GetRequiredService<TestDataHelper>();
     }

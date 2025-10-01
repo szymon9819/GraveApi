@@ -1,5 +1,7 @@
 using Api.Common.Api;
+using Api.Common.Api.Extension;
 using Api.Common.CQRS;
+using Api.Domain.Entities;
 using Api.Features.Common;
 using Microsoft.AspNetCore.Http.HttpResults;
 
@@ -10,7 +12,9 @@ public class GetOrder : IEndpoint
     public static void Map(IEndpointRouteBuilder app)
     {
         app.MapGet("/{orderId:guid}", Handle)
-            .WithSummary("Gets order details by id");
+            .WithName(nameof(GetOrder))
+            .WithSummary("Gets order details by id")
+            .WithEnsureUserOwnsEntity<Order, Guid>(orderId => orderId);
     }
 
     private static async Task<Results<Ok<OrderDetailDto>, NotFound>> Handle(
@@ -21,7 +25,6 @@ public class GetOrder : IEndpoint
     {
         var query = new GetOrderDetailsQuery(orderId);
 
-        // todo add mecahnism for owner resources
         OrderDetailDto? orderDetailDto = await queryHandler.Handle(query, cancellationToken);
 
         if (orderDetailDto is null)
