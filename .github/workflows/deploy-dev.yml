@@ -4,12 +4,14 @@ permissions:
   id-token: write
   contents: read
 
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: true
+
 on:
-  workflow_run:
-    workflows: ["ci"]
+  push:
     branches: [ develop ]
-    types:
-      - completed
+  workflow_dispatch:
 
 env:
   DOTNET_VERSION: '9.0.x'
