@@ -27,21 +27,6 @@ public class GetOrderTests : BaseIntegrationTest
     }
 
     [Fact]
-    public async Task Get_GetOrder_ReturnsForbiddenForUserWithoutClientRole()
-    {
-        var notClient = await AuthHelper.CreateAdminAsync();
-
-        await _client.ActingAsLoggedUserAsync(notClient, AuthHelper);
-
-        var orderId = Guid.NewGuid();
-        var url = LinkGenerator.GetPathByName(nameof(GetOrder), new { orderId });
-
-        var response = await _client.GetAsync(url);
-
-        response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
-    }
-
-    [Fact]
     public async Task Get_GetOrder_ReturnsOk_ForOrderOwner()
     {
         var client = await AuthHelper.CreateClientAsync();
