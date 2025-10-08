@@ -1,9 +1,21 @@
 using Api;
 using Api.Infra;
 using Api.Infra.Seeders;
+using Azure.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+if (builder.Environment.IsProduction())
+{
+    var keyVaultName = builder.Configuration.GetSection("Azure:KeyVaultName").Value;
+
+    builder.Configuration.AddAzureKeyVault(
+        new Uri($"https://{keyVaultName}.vault.azure.net/"),
+        new DefaultAzureCredential()
+
+        );
+}
 
 builder.AddServices();
 
@@ -18,5 +30,9 @@ if (app.Environment.IsEnvironment("Test") || app.Environment.IsDevelopment())
 }
 
 await app.Configure();
+
+// todo add Environment statement for production/dev/local
+app.MapGet("/", () => Results.Redirect("/scalar/", permanent: false));
+
 
 app.Run();

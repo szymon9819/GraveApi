@@ -34,6 +34,8 @@ public static class EndpointRegistration
         endpoints.MapCemeteryEndpoints();
         endpoints.MapGraveEndpoints();
         endpoints.MapOrderEndpoints();
+
+
     }
 
     private static void MapAuthEndpoints(this IEndpointRouteBuilder app)

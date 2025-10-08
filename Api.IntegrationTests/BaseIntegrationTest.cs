@@ -1,8 +1,7 @@
-using System.Net.Http.Headers;
 using Api.Domain.Entities;
 using Api.Infra;
 using Api.IntegrationTests.Utils;
-using MediatR;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -22,6 +21,9 @@ public abstract class BaseIntegrationTest
     {
         _factory = factory;
         _scope = factory.Services.CreateScope();
+
+        var env = _scope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
+        Console.WriteLine($"Current environment: {env.EnvironmentName}");
 
         DbContext = _scope.ServiceProvider.GetRequiredService<AppDbContext>();
         LinkGenerator = _scope.ServiceProvider.GetRequiredService<LinkGenerator>();
