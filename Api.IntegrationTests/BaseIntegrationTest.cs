@@ -1,8 +1,6 @@
-using System.Net.Http.Headers;
 using Api.Domain.Entities;
 using Api.Infra;
 using Api.IntegrationTests.Utils;
-using MediatR;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 
