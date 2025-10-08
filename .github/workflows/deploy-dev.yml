@@ -12,6 +12,8 @@ permissions:
 env:
   DOTNET_VERSION: '9.0.x'
   APP_NAME: 'sepio'
+  KEY_VAULT_NAME: 'kv-sepio-dev'
+  KV_CONN_SECRET: 'ConnectionStrings--Default'
 
 jobs:
   build:
@@ -33,28 +35,68 @@ jobs:
       - name: Publish API
         run: dotnet publish Api/Api.csproj -c Release -o ./publish --no-build
 
-      - name: Upload artifact
+      - name: Install dotnet-ef
+        run: dotnet tool install --global dotnet-ef
+
+      - name: Create EF bundle
+        run: |
+          echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
+          dotnet ef migrations bundle \
+            --project Api/Api.csproj \
+            --startup-project Api/Api.csproj \
+            --configuration Release \
+            --target-runtime linux-x64 \
+            --output ./efbundle \
+            --force
+
+      - name: Upload app artifact
         uses: actions/upload-artifact@v4
         with:
           name: published-app
           path: ./publish
 
+      - name: Upload efbundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: efbundle
+          path: ./efbundle
+
   deploy:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: Download artifact
+      - name: Download app artifact
         uses: actions/download-artifact@v4
         with:
           name: published-app
           path: ./publish
 
+      - name: Download efbundle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: efbundle
+          path: ./
+
       - name: Azure login (OIDC)
         uses: azure/login@v2
         with:
-          client-id:       ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id:       ${{ secrets.AZURE_TENANT_ID }}
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Fetch connection string from Key Vault
+        id: kv
+        run: |
+          CS=$(az keyvault secret show \
+            --vault-name "${{ env.KEY_VAULT_NAME }}" \
+            --name "${{ env.KV_CONN_SECRET }}" \
+            --query value -o tsv)
+          echo "connection-string=$CS" >> $GITHUB_OUTPUT
+
+      - name: Run EF migrations (bundle)
+        run: |
+          chmod +x ./efbundle || true
+          ./efbundle --connection '${{ steps.kv.outputs.connection-string }}'
 
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3
