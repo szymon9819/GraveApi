@@ -26,6 +26,12 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
+      - name: Install dotnet-ef tool
+        run: |
+          dotnet tool install --global dotnet-ef
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+          dotnet ef --version
+
       - name: Restore
         run: dotnet restore Api/Api.csproj
 
@@ -37,7 +43,6 @@ jobs:
 
       - name: Create EF bundle
         run: |
-          echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
           dotnet ef migrations bundle \
             --project Api/Api.csproj \
             --startup-project Api/Api.csproj \
