@@ -43,7 +43,18 @@ public static class ConfigureServices
 
     private static void AddConfig(this WebApplicationBuilder builder)
     {
-        var basePath = Path.Combine(AppContext.BaseDirectory, "AppSettings");
+        var cwd = Directory.GetCurrentDirectory();
+        var tryRoot = Path.Combine(cwd, "AppSettings");
+        var basePath = Directory.Exists(tryRoot)
+            ? tryRoot
+            : Path.Combine(AppContext.BaseDirectory, "AppSettings");
+
+        builder.Configuration
+            .SetBasePath(basePath)
+            .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+            .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: true)
+            .AddEnvironmentVariables();
+
 
         builder.Configuration
             .SetBasePath(basePath)
