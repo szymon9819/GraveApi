@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using System.Text;
 using Api.Application.Auth;
 using Api.Application.Registration;
 using Api.Common.CQRS;
@@ -12,8 +11,6 @@ using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.JsonWebTokens;
-using Microsoft.IdentityModel.Tokens;
 using Serilog;
 
 namespace Api;
