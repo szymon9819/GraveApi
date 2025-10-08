@@ -7,6 +7,7 @@ using Api.Domain.Entities;
 using Api.Infra;
 using Api.Infra.Email;
 using Api.Infra.Interceptors;
+using Azure.Identity;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -42,11 +43,28 @@ public static class ConfigureServices
 
     private static void AddConfig(this WebApplicationBuilder builder)
     {
+        var basePath = Path.Combine(AppContext.BaseDirectory, "AppSettings");
+
         builder.Configuration
-            .SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile("AppSettings/appsettings.json", optional: false, reloadOnChange: true)
-            .AddJsonFile($"AppSettings/appsettings.{builder.Environment.EnvironmentName}.json", optional: true)
+            .SetBasePath(basePath)
+            .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+            .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: true)
             .AddEnvironmentVariables();
+
+        if (builder.Environment.IsProduction())
+        {
+            var keyVaultName = builder.Configuration.GetSection("Azure:KeyVaultName").Value;
+
+            if (string.IsNullOrWhiteSpace(keyVaultName))
+            {
+                throw new InvalidOperationException("Azure KeyVault name is missing in configuration (Azure:KeyVaultName).");
+            }
+
+            builder.Configuration.AddAzureKeyVault(
+                new Uri($"https://{keyVaultName}.vault.azure.net/"),
+                new DefaultAzureCredential()
+            );
+        }
     }
 
     private static void AddSerilog(this WebApplicationBuilder builder)
