@@ -61,11 +61,11 @@ public static class ConfigureServices
 
         if (builder.Environment.IsProduction())
         {
-            var keyVaultName = builder.Configuration.GetSection("Azure:KeyVaultName").Value;
+            var keyVaultName = builder.Configuration.GetSection("Azure:KeyVault:Name").Value;
 
             if (string.IsNullOrWhiteSpace(keyVaultName))
             {
-                throw new InvalidOperationException("Azure KeyVault name is missing in configuration (Azure:KeyVaultName).");
+                throw new InvalidOperationException("Azure KeyVault name is missing in configuration (Azure:KeyVault:Name).");
             }
 
             builder.Configuration.AddAzureKeyVault(
