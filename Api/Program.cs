@@ -31,4 +31,8 @@ if (app.Environment.IsEnvironment("Test") || app.Environment.IsDevelopment())
 
 await app.Configure();
 
+// todo add Environment statement for production/dev/local
+app.MapGet("/", () => Results.Redirect("/scalar/", permanent: false));
+
+
 app.Run();
