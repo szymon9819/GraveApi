@@ -1,5 +1,6 @@
 using Api.Infra;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -34,6 +35,12 @@ public static class ConfigureApp
         app.UseAuthentication();
         app.UseAuthorization();
         app.UseHttpsRedirection();
+
+        app.UseStaticFiles(new StaticFileOptions
+        {
+            FileProvider = new PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "storage/uploads")),
+            RequestPath = "/uploads"
+        });
 
         app.MapEndpoints();
 

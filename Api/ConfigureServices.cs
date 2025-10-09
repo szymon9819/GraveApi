@@ -1,16 +1,20 @@
 using System.Security.Claims;
 using Api.Application.Auth;
 using Api.Application.Registration;
+using Api.Application.Storage;
 using Api.Common.CQRS;
+using Api.Configuration;
 using Api.Domain.Entities;
 using Api.Infra;
 using Api.Infra.Email;
 using Api.Infra.Interceptors;
+using Api.Infra.Storage;
 using Azure.Identity;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 using Serilog;
 
 namespace Api;
@@ -36,6 +40,9 @@ public static class ConfigureServices
 
         builder.AddSwagger();
         builder.AddCORS();
+        builder.AddStorage();
+
+        builder.Services.Configure<ImageOptions>(builder.Configuration.GetSection("Images"));
     }
 
     private static void AddConfig(this WebApplicationBuilder builder)
@@ -136,7 +143,43 @@ public static class ConfigureServices
     private static void AddSwagger(this WebApplicationBuilder builder)
     {
         builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddOpenApi();
+        builder.Services.AddOpenApi(options =>
+        {
+            options.AddDocumentTransformer((document, context, cancellationToken) =>
+            {
+                document.Components ??= new();
+                document.Components.SecuritySchemes = new Dictionary<string, OpenApiSecurityScheme>
+                {
+                    ["Bearer"] = new OpenApiSecurityScheme
+                    {
+                        Type = SecuritySchemeType.Http,
+                        Scheme = "bearer",
+                        BearerFormat = "JWT",
+                        In = ParameterLocation.Header,
+                        Name = "Authorization",
+                        Description = "Send JWT in following format: Bearer {token}"
+                    }
+                };
+
+                document.SecurityRequirements = new List<OpenApiSecurityRequirement>
+                {
+                    new()
+                    {
+                        [new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        }] = Array.Empty<string>()
+                    }
+                };
+
+                return Task.CompletedTask;
+            });
+        });
+
     }
 
     private static void AddCqrs(this WebApplicationBuilder builder)
@@ -185,5 +228,20 @@ public static class ConfigureServices
                     .AllowAnyMethod()
             );
         });
+    }
+
+    private static void AddStorage(this WebApplicationBuilder builder)
+    {
+        builder.Services
+            .AddOptions<StorageOptions>()
+            .Bind(builder.Configuration.GetSection("Storage"))
+            .ValidateDataAnnotations()
+            .Validate(static o => o.Provider is StorageProvider.Local or StorageProvider.AzureBlob,
+                "Provider must be Local or AzureBlob")
+            .ValidateOnStart();
+
+        builder.Services.AddTransient(StorageFactory.Create);
+
+        builder.Services.AddSingleton<IFileUrlResolver, FileUrlResolver>();
     }
 }
