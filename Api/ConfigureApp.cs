@@ -36,11 +36,15 @@ public static class ConfigureApp
         app.UseAuthorization();
         app.UseHttpsRedirection();
 
-        app.UseStaticFiles(new StaticFileOptions
+        if (app.Environment.IsDevelopment())
         {
-            FileProvider = new PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "storage/uploads")),
-            RequestPath = "/uploads"
-        });
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider =
+                    new PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "storage/uploads")),
+                RequestPath = "/uploads"
+            });
+        }
 
         app.MapEndpoints();
 
