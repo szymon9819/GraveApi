@@ -44,4 +44,4 @@ jobs:
         run: dotnet build --no-restore -warnaserror
 
       - name: Test
-        run: dotnet test ./GraveApi.sln --no-build
+        run: ASPNETCORE_ENVIRONMENT=Test dotnet test ./GraveApi.sln --no-build
