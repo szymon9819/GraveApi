@@ -131,7 +131,7 @@ public static class EndpointRegistration
     private static RouteGroupBuilder MapAdminGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization(policy => policy.RequireClaim("authGroup", "Admin"))
+            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Admin))
             .WithOpenApi(operation => new(operation)
             {
                 Summary = "Requires Admin authorization",
@@ -150,7 +150,7 @@ public static class EndpointRegistration
     private static RouteGroupBuilder MapClientGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization(policy => policy.RequireClaim("authGroup", "Client"))
+            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Client))
             .WithOpenApi(operation => new(operation)
             {
                 Summary = "Requires Client authorization",

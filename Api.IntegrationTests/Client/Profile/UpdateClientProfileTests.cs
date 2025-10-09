@@ -30,7 +30,7 @@ public class UpdateClientProfileTests : BaseIntegrationTest
         var client = await AuthHelper.CreateClientAsync();
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
-        var response = await _client.PostAsJsonAsync($"/api/profile/{client.Id}", command);
+        var response = await _client.PostAsJsonAsync($"/api/me", command);
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
 
