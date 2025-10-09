@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Api.Common.Api;
 using Api.Common.Api.Extension;
 using Api.Common.CQRS;
@@ -10,19 +11,20 @@ public class UpdateClientProfile : IEndpoint
 {
     public static void Map(IEndpointRouteBuilder app)
     {
-        app.MapPost("{id:guid}", Handle)
+        app.MapPost("/", Handle)
+            .WithName(nameof(UpdateClientProfile))
             .WithSummary("Update client profile information")
             .WithRequestValidation<UpdateClientProfileValidator>();
     }
 
     private static async Task<Ok<ClientDetailsDto>> Handle(
-        Guid id,
+        ClaimsPrincipal userClaims,
         UpdateClientProfileCommand command,
         ICommandHandler<UpdateClientProfileCommand, ClientDetailsDto> commandHandler,
         CancellationToken cancellationToken
     )
     {
-        command.UserId = id;
+        command.UserId = userClaims.GetUserId();
 
         ClientDetailsDto clientDetailsDto = await commandHandler.Handle(command, cancellationToken);
 

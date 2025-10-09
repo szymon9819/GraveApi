@@ -10,6 +10,7 @@ using Api.Features.Cemeteries.GetCemeteries;
 using Api.Features.Cemeteries.GetCemetery;
 using Api.Features.Client.GetClientProfile;
 using Api.Features.Client.UpdateClientProfile;
+using Api.Features.Client.UploadClientAvatar;
 using Api.Features.Graves.CreateGrave;
 using Api.Features.Graves.GetGrave;
 using Api.Features.Graves.GetGraves;
@@ -17,6 +18,7 @@ using Api.Features.Orders.CreateOrder;
 using Api.Features.Orders.DeleteOrder;
 using Api.Features.Orders.GetOrder;
 using Api.Features.Orders.GetServices;
+using Microsoft.OpenApi.Models;
 
 namespace Api;
 
@@ -29,13 +31,11 @@ public static class EndpointRegistration
 
         endpoints.MapAuthEndpoints();
 
-        endpoints.MapProfileEndpoints();
+        endpoints.MapMeEndpoints();
 
         endpoints.MapCemeteryEndpoints();
         endpoints.MapGraveEndpoints();
         endpoints.MapOrderEndpoints();
-
-
     }
 
     private static void MapAuthEndpoints(this IEndpointRouteBuilder app)
@@ -50,13 +50,14 @@ public static class EndpointRegistration
             .MapEndpoint<RefreshToken>();
     }
 
-    private static void MapProfileEndpoints(this IEndpointRouteBuilder app)
+    private static void MapMeEndpoints(this IEndpointRouteBuilder app)
     {
-        var endpoints = app.MapClientGroup("/profile")
-            .WithTags("Profile");
+        var endpoints = app.MapAuthGroup("/me")
+            .WithTags("Me");
 
         endpoints.MapEndpoint<GetClientProfile>()
-            .MapEndpoint<UpdateClientProfile>();
+            .MapEndpoint<UpdateClientProfile>()
+            .MapEndpoint<UploadClientAvatar>();
     }
 
     private static void MapCemeteryEndpoints(this IEndpointRouteBuilder app)
@@ -107,20 +108,62 @@ public static class EndpointRegistration
 
     private static RouteGroupBuilder MapAuthGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
-        return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization();
+        var group = app.MapGroup(prefix ?? string.Empty)
+            .RequireAuthorization()
+            .WithOpenApi(operation => new(operation)
+            {
+                Summary = "Requires JWT authorization",
+                Description =
+                    "This endpoint requires a valid JWT token in the Authorization header using the format: Bearer {token}.",
+                Security = new List<OpenApiSecurityRequirement>
+                {
+                    new()
+                    {
+                        [new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" } }] =
+                            Array.Empty<string>()
+                    }
+                }
+            });
+
+        return group;
     }
 
     private static RouteGroupBuilder MapAdminGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Admin));
+            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Admin))
+            .WithOpenApi(operation => new(operation)
+            {
+                Summary = "Requires Admin authorization",
+                Description = "This endpoint requires a valid JWT token with an 'authGroup' claim set to 'Admin'.",
+                Security = new List<OpenApiSecurityRequirement>
+                {
+                    new()
+                    {
+                        [new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" } }] =
+                            Array.Empty<string>()
+                    }
+                }
+            });
     }
 
     private static RouteGroupBuilder MapClientGroup(this IEndpointRouteBuilder app, string? prefix = null)
     {
         return app.MapGroup(prefix ?? string.Empty)
-            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Client));
+            .RequireAuthorization(policy => policy.RequireRole(UserRoles.Client))
+            .WithOpenApi(operation => new(operation)
+            {
+                Summary = "Requires Client authorization",
+                Description = "This endpoint requires a valid JWT token with an 'authGroup' claim set to 'Client'.",
+                Security = new List<OpenApiSecurityRequirement>
+                {
+                    new()
+                    {
+                        [new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" } }] =
+                            Array.Empty<string>()
+                    }
+                }
+            });
     }
 
     private static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)

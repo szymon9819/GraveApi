@@ -1,4 +1,6 @@
+using System.Security.Claims;
 using Api.Common.Api;
+using Api.Common.Api.Extension;
 using Api.Common.CQRS;
 using Api.Features.Common;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -9,17 +11,17 @@ public class GetClientProfile : IEndpoint
 {
     public static void Map(IEndpointRouteBuilder app)
     {
-        app.MapGet("{id:guid}", Handle)
+        app.MapGet("/", Handle)
             .WithSummary("Get client profile information");
     }
 
     private static async Task<Ok<ClientDetailsDto>> Handle(
-        Guid id,
+        ClaimsPrincipal userClaims,
         ICommandHandler<GetClientProfileCommand, ClientDetailsDto> commandHandler,
         CancellationToken cancellationToken
     )
     {
-        var command = new GetClientProfileCommand(id);
+        var command = new GetClientProfileCommand(userClaims.GetUserId());
 
         ClientDetailsDto clientDetailsDto = await commandHandler.Handle(command, cancellationToken);
 

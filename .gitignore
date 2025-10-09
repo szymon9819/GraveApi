@@ -50,3 +50,5 @@ paket-files/
 # JetBrains Rider
 .idea/
 *.sln.iml
+
+Api/storage/

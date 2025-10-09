@@ -17,6 +17,7 @@ public static class AppUserConfig
             e.Property(x => x.AddressCity).HasMaxLength(120);
             e.Property(x => x.AddressPostal).HasMaxLength(20);
             e.Property(x => x.CreatedAtUtc).HasColumnType("timestamp with time zone");
+            e.Property(x => x.AvatarUrl).HasMaxLength(2000).IsRequired(false);
 
             e.HasIndex(u => u.NormalizedUserName)
                 .IsUnique(false);
