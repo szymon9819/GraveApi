@@ -10,7 +10,7 @@ build:
 	dotnet build -warnaserror
 
 format-check:
-	dotnet tool run dotnet-format GraveApi.sln --verify
+	dotnet format --verify-no-changes
 
 format-fix:
 	dotnet tool run dotnet-format GraveApi.sln
