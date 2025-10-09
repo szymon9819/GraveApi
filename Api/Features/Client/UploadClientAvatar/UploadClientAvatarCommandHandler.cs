@@ -15,7 +15,8 @@ public class UploadClientAvatarCommandHandler : ICommandHandler<UploadClientAvat
         UserManager<User> userManager,
         IStorage storage,
         IFileUrlResolver fileUrlResolver
-        ) {
+        )
+    {
         _userManager = userManager;
         _storage = storage;
         _urlResolver = fileUrlResolver;
