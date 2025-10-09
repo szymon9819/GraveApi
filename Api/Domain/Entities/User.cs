@@ -12,6 +12,8 @@ public class User : IdentityUser<Guid>, IEntity
     public string AddressCity { get; set; } = default!;
     public string AddressPostal { get; set; } = default!;
 
+    public string? AvatarUrl { get; set; }
+
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
 
     public ICollection<Order> ClientOrders { get; set; } = new List<Order>();
