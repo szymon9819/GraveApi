@@ -12,6 +12,7 @@ public class UpdateClientProfile : IEndpoint
     public static void Map(IEndpointRouteBuilder app)
     {
         app.MapPost("/", Handle)
+            .WithName(nameof(UpdateClientProfile))
             .WithSummary("Update client profile information")
             .WithRequestValidation<UpdateClientProfileValidator>();
     }

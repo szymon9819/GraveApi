@@ -4,6 +4,7 @@ using Api.Features.Client.UpdateClientProfile;
 using Api.Features.Common;
 using Api.IntegrationTests.Utils;
 using FluentAssertions;
+using Microsoft.AspNetCore.Routing;
 
 namespace Api.IntegrationTests.Client.Profile;
 
@@ -25,12 +26,15 @@ public class UpdateClientProfileTests : BaseIntegrationTest
             AddressStreet: "Street 12",
             AddressCity: "Warsaw",
             AddressPostal: "10-122"
-            );
+        );
 
         var client = await AuthHelper.CreateClientAsync();
         await _client.ActingAsLoggedUserAsync(client, AuthHelper);
 
-        var response = await _client.PostAsJsonAsync($"/api/me", command);
+        var response = await _client.PostAsJsonAsync(
+            LinkGenerator.GetPathByName(nameof(UpdateClientProfile)),
+            command
+        );
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
 
